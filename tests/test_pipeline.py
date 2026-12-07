@@ -1,0 +1,53 @@
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+from pydantic import ValidationError
+
+from tiktok_gen.models import Script, WordTiming
+from tiktok_gen.stages import script as script_stage
+from tiktok_gen.stages import subtitles, voice
+
+EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "johnny_johnny.json"
+
+
+def test_example_script_is_valid():
+    s = script_stage.load(EXAMPLE)
+    assert 60 <= s.word_count() <= 125
+    assert s.character("papa").emoji
+
+
+def test_unknown_speaker_rejected():
+    data = json.loads(EXAMPLE.read_text())
+    data["scenes"][0]["lines"][0]["speaker"] = "ghost"
+    with pytest.raises(ValidationError, match="ghost"):
+        Script.model_validate(data)
+
+
+def _w(word, start, line=0):
+    return WordTiming(word=word, start=start, end=start + 0.2, scene_id=1, line_index=line, speaker="papa")
+
+
+def test_chunks_break_on_punctuation_lines_and_length():
+    words = [_w("Johnny,", 0), _w("Johnny!", 0.3), _w("Yes", 1, 1), _w("you", 1.2, 1),
+             _w("are", 1.4, 1), _w("here", 1.6, 1)]
+    chunks = [[w.word for w in c] for c in subtitles.chunk_words(words)]
+    assert chunks == [["Johnny,"], ["Johnny!"], ["Yes", "you", "are"], ["here"]]
+
+
+def test_word_timings_snap_to_pause_after_comma():
+    sr = voice.SR
+    tone = lambda s: (0.3 * np.sin(np.linspace(0, 2 * np.pi * 220 * s, int(sr * s)))).astype(np.float32)
+    audio = np.concatenate([tone(0.5), np.zeros(int(0.3 * sr), np.float32), tone(0.5)])
+    out = voice.word_timings("Johnny, Johnny!", audio)
+    (_, s1, e1), (_, s2, e2) = out
+    assert s1 == 0 and abs(e1 - 0.5) < 0.05
+    assert abs(s2 - 0.8) < 0.05 and abs(e2 - 1.3) < 0.01
+
+
+def test_llm_retries_until_valid(monkeypatch):
+    replies = iter(["{not json", EXAMPLE.read_text()])
+    monkeypatch.setattr(script_stage, "_chat", lambda messages, schema: next(replies))
+    s = script_stage.generate("Johnny Johnny Yes Papa")
+    assert s.title == "Johnny Johnny Yes Papa"

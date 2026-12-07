@@ -1,0 +1,138 @@
+"""Data models shared by every stage.
+
+`Script` is what the LLM (or a hand-written JSON file) produces.
+`Timeline` is what the voice stage measures; every later stage follows it.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
+NARRATOR = "narrator"
+
+
+class Character(BaseModel):
+    id: str = Field(description="short lowercase id, e.g. 'papa'. Use 'narrator' for the storyteller.")
+    emoji: str = Field("", description="one emoji that draws this character on screen; empty for the narrator")
+    voice: str = Field("af_heart", description="Kokoro voice name")
+    pitch: float = Field(1.0, ge=0.7, le=1.5, description=">1 sounds younger/higher, <1 deeper")
+    color: str = Field("#FFE14D", description="subtitle highlight colour for this speaker")
+    scale: float = Field(1.0, ge=0.6, le=1.4, description="on-screen size: ~1.15 for adults, ~0.85 for children")
+
+    @field_validator("id")
+    @classmethod
+    def _slug(cls, v: str) -> str:
+        v = v.strip().lower()
+        if not re.fullmatch(r"[a-z0-9_]+", v):
+            raise ValueError(f"character id must be lowercase letters/digits/underscore, got {v!r}")
+        return v
+
+    @field_validator("color")
+    @classmethod
+    def _hex(cls, v: str) -> str:
+        if not HEX.match(v):
+            raise ValueError(f"color must look like #RRGGBB, got {v!r}")
+        return v
+
+
+class Line(BaseModel):
+    speaker: str = Field(description="id of the character speaking this line")
+    text: str = Field(min_length=1, description="exact words spoken")
+
+
+class Visual(BaseModel):
+    background: list[str] = Field(
+        default_factory=lambda: ["#1E2A78", "#7B4BC4"],
+        description="two #RRGGBB colours: top and bottom of the background gradient",
+    )
+    show: list[str] = Field(default_factory=list, description="character ids on screen, left to right (max 3)")
+    props: list[str] = Field(default_factory=list, description="up to 4 emoji objects in the scene")
+    caption: str = Field("", description="optional short headline shown at the top (max ~5 words)")
+    search_terms: list[str] = Field(default_factory=list, description="stock-footage search terms (future use)")
+
+    @field_validator("background")
+    @classmethod
+    def _bg(cls, v: list[str]) -> list[str]:
+        if len(v) != 2 or not all(HEX.match(c) for c in v):
+            raise ValueError("background must be exactly two #RRGGBB colours")
+        return v
+
+    @field_validator("show")
+    @classmethod
+    def _show(cls, v: list[str]) -> list[str]:
+        if len(v) > 3:
+            raise ValueError("show at most 3 characters per scene")
+        return [s.strip().lower() for s in v]
+
+    @field_validator("props")
+    @classmethod
+    def _props(cls, v: list[str]) -> list[str]:
+        return v[:4]
+
+
+class Scene(BaseModel):
+    id: int
+    lines: list[Line] = Field(min_length=1)
+    visual: Visual = Field(default_factory=Visual)
+
+
+class Script(BaseModel):
+    title: str
+    characters: list[Character] = Field(min_length=1)
+    scenes: list[Scene] = Field(min_length=2, max_length=10)
+    caption: str = Field("", description="TikTok post caption")
+    hashtags: list[str] = Field(default_factory=list)
+    music_mood: Literal["playful", "calm", "dramatic", "upbeat"] = "playful"
+
+    @model_validator(mode="after")
+    def _references(self) -> "Script":
+        ids = {c.id for c in self.characters}
+        for scene in self.scenes:
+            for line in scene.lines:
+                line.speaker = line.speaker.strip().lower()
+                if line.speaker not in ids:
+                    raise ValueError(f"scene {scene.id}: speaker {line.speaker!r} is not in characters {sorted(ids)}")
+            for cid in scene.visual.show:
+                if cid not in ids:
+                    raise ValueError(f"scene {scene.id}: visual.show has unknown character {cid!r}")
+        return self
+
+    def character(self, cid: str) -> Character:
+        return next(c for c in self.characters if c.id == cid)
+
+    def word_count(self) -> int:
+        return sum(len(line.text.split()) for s in self.scenes for line in s.lines)
+
+
+class WordTiming(BaseModel):
+    word: str
+    start: float
+    end: float
+    scene_id: int
+    line_index: int  # index into Timeline.lines
+    speaker: str
+
+
+class LineTiming(BaseModel):
+    scene_id: int
+    speaker: str
+    text: str
+    start: float
+    end: float
+
+
+class SceneTiming(BaseModel):
+    id: int
+    start: float
+    end: float
+
+
+class Timeline(BaseModel):
+    duration: float
+    scenes: list[SceneTiming]
+    lines: list[LineTiming]
+    words: list[WordTiming]

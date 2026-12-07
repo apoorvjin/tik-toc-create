@@ -1,0 +1,69 @@
+{
+  "title": "Johnny Johnny Yes Papa",
+  "characters": [
+    {"id": "narrator", "emoji": "", "voice": "af_heart", "pitch": 1.0, "color": "#7CFFB2"},
+    {"id": "papa", "emoji": "🧔", "voice": "am_michael", "pitch": 0.97, "color": "#4FC3F7", "scale": 1.15},
+    {"id": "johnny", "emoji": "👦", "voice": "af_bella", "pitch": 1.18, "color": "#FFE14D", "scale": 0.82}
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "lines": [
+        {"speaker": "narrator", "text": "It's midnight. The house is quiet... but someone is tiptoeing into the kitchen!"}
+      ],
+      "visual": {"background": ["#0B1340", "#3A2A7A"], "show": ["johnny"], "props": ["🌙", "🍬"],
+                 "caption": "Midnight snack?", "search_terms": ["dark kitchen night", "child tiptoeing"]}
+    },
+    {
+      "id": 2,
+      "lines": [
+        {"speaker": "narrator", "text": "Papa switches on the light."},
+        {"speaker": "papa", "text": "Johnny, Johnny!"},
+        {"speaker": "johnny", "text": "Yes, Papa?"}
+      ],
+      "visual": {"background": ["#FFB347", "#FF6F61"], "show": ["papa", "johnny"], "props": ["💡"],
+                 "caption": "Busted?", "search_terms": ["father turning on light"]}
+    },
+    {
+      "id": 3,
+      "lines": [
+        {"speaker": "papa", "text": "Eating sugar?"},
+        {"speaker": "johnny", "text": "No, Papa!"},
+        {"speaker": "narrator", "text": "But his cheeks look suspiciously sticky."}
+      ],
+      "visual": {"background": ["#FF9A8B", "#FF6A88"], "show": ["papa", "johnny"], "props": ["🍬", "🍯"],
+                 "caption": "Eating sugar?", "search_terms": ["sugar cubes", "sugar jar"]}
+    },
+    {
+      "id": 4,
+      "lines": [
+        {"speaker": "papa", "text": "Telling lies?"},
+        {"speaker": "johnny", "text": "No, Papa!"},
+        {"speaker": "narrator", "text": "Papa leans in a little closer."}
+      ],
+      "visual": {"background": ["#5B247A", "#1BCEDF"], "show": ["papa", "johnny"], "props": ["🤥", "🔍"],
+                 "caption": "Telling lies?", "search_terms": ["suspicious father"]}
+    },
+    {
+      "id": 5,
+      "lines": [
+        {"speaker": "papa", "text": "Then open your mouth!"},
+        {"speaker": "johnny", "text": "Ha! Ha! Ha!"},
+        {"speaker": "narrator", "text": "Sugar everywhere! Johnny giggles, and Papa can't help laughing too."}
+      ],
+      "visual": {"background": ["#F7971E", "#FFD200"], "show": ["papa", "johnny"], "props": ["😆", "🍬", "🍬"],
+                 "caption": "Open your mouth!", "search_terms": ["child laughing", "candy"]}
+    },
+    {
+      "id": 6,
+      "lines": [
+        {"speaker": "narrator", "text": "So remember, little ones: always tell the truth, even when the sugar is sweet. Follow for more rhymes!"}
+      ],
+      "visual": {"background": ["#43C6AC", "#191654"], "show": ["papa", "johnny"], "props": ["❤️", "⭐"],
+                 "caption": "Always tell the truth", "search_terms": ["father hugging son"]}
+    }
+  ],
+  "caption": "Johnny Johnny Yes Papa 🍬 ...but the sugar tells a different story! 😆",
+  "hashtags": ["#johnnyjohnnyyespapa", "#nurseryrhymes", "#kidsstories", "#storytime", "#fyp"],
+  "music_mood": "playful"
+}

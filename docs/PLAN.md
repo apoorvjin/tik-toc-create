@@ -2,6 +2,8 @@
 
 **Goal:** You type an idea. The pipeline turns it into a 30–45 second vertical video with a voiceover, word-synced subtitles and visuals that match each line of the script. After you approve it, the pipeline can post it to TikTok.
 
+> **Status (Phase 1 MVP built):** `tiktok-gen make` produces a saved MP4 with voiceover, synced subtitles, animated emoji storybook scenes and generated music, all free and local. The first visual style is an emoji storybook; stock footage (Pexels/Pixabay) and TikTok posting come in later phases. See the README to run it on a Mac.
+
 **Constraint: zero cost.** No paid APIs and no subscriptions. Everything is either open-source software running on your own computer, or a free API that needs only a free account. The only things it uses are your computer's time and electricity.
 
 ```
