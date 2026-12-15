@@ -63,3 +63,14 @@ def test_hindi_danda_ends_a_chunk_and_font_has_no_spacing():
 def test_hindi_example_is_valid():
     s = script_stage.load(EXAMPLE.parent / "hanuman_tal_jain_mandir.json")
     assert s.language == "hi" and len(s.scenes) == 10
+
+
+def test_photo_camera_stays_inside_image_at_edges():
+    from PIL import Image
+    from tiktok_gen.stages.visuals import H, W, PhotoCamera
+    img = Image.new("RGB", (1290, 1717), "#336699")
+    cam = PhotoCamera(img, [0.0, 0.0], [1.0, 1.0], [1.0, 2.6], "#9A0000", True)
+    for p in (0.0, 0.5, 1.0):
+        frame = cam.view(p, p * 3)
+        assert frame.size == (W, H)
+        assert frame.getpixel((W // 2, H // 2))[2] > 0  # image content, not black padding

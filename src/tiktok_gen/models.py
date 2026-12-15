@@ -52,7 +52,35 @@ class Visual(BaseModel):
     show: list[str] = Field(default_factory=list, description="character ids on screen, left to right (max 3)")
     props: list[str] = Field(default_factory=list, description="up to 4 emoji objects in the scene")
     caption: str = Field("", description="optional short headline shown at the top (max ~5 words)")
-    image: str = Field("", description="optional path to a photo for this scene (shown with a slow zoom)")
+    image: str = Field("", description="optional path to a photo/painting for this scene")
+    focus: list[float] = Field(default_factory=lambda: [0.5, 0.5],
+                               description="where in the image the camera looks at the start: [x, y], 0-1")
+    focus_to: list[float] = Field(default_factory=list, description="optional [x, y] the camera pans to")
+    zoom: list[float] = Field(default_factory=lambda: [1.0, 1.1],
+                              description="[start, end] zoom; 1 = the widest 9:16 view of the image")
+    tint: str = Field("", description="optional #RRGGBB colour wash, e.g. red for anger, gold for calm")
+    shake: bool = Field(False, description="camera shake, for shocking moments")
+
+    @field_validator("focus", "focus_to")
+    @classmethod
+    def _point(cls, v: list[float]) -> list[float]:
+        if v and (len(v) != 2 or not all(0 <= c <= 1 for c in v)):
+            raise ValueError("focus must be [x, y] with values between 0 and 1")
+        return v
+
+    @field_validator("zoom")
+    @classmethod
+    def _zoom(cls, v: list[float]) -> list[float]:
+        if len(v) != 2 or not all(1 <= z <= 4 for z in v):
+            raise ValueError("zoom must be [start, end] with values between 1 and 4")
+        return v
+
+    @field_validator("tint")
+    @classmethod
+    def _tint(cls, v: str) -> str:
+        if v and not HEX.match(v):
+            raise ValueError("tint must look like #RRGGBB")
+        return v
     search_terms: list[str] = Field(default_factory=list, description="stock-footage search terms (future use)")
 
     @field_validator("background")
@@ -87,7 +115,7 @@ class Script(BaseModel):
     language: Literal["en", "hi"] = "en"
     speed: float = Field(1.0, ge=0.7, le=1.4, description="base speaking speed")
     characters: list[Character] = Field(min_length=1)
-    scenes: list[Scene] = Field(min_length=2, max_length=10)
+    scenes: list[Scene] = Field(min_length=2, max_length=20)
     caption: str = Field("", description="TikTok post caption")
     hashtags: list[str] = Field(default_factory=list)
     music_mood: Literal["playful", "calm", "dramatic", "upbeat"] = "playful"

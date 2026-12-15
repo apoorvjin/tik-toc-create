@@ -66,6 +66,7 @@ To post it: AirDrop the `.mp4` to your phone (or open tiktok.com/upload on the M
 
 - Set `"language": "hi"` in the script to get Hindi voices (`hm_omega`, `hm_psi`, `hf_alpha`, `hf_beta`) and Devanagari subtitles (Mukta font). See `examples/hanuman_tal_jain_mandir.json`.
 - Longer narrations: pass `--max-seconds`, e.g. `tiktok-gen make --script examples/hanuman_tal_jain_mandir.json --max-seconds 180`.
+- Paintings and photos with camera moves: each scene can set `focus` ([x, y] from 0 to 1), `focus_to` (pan target), `zoom` ([start, end]), `tint` (colour wash, e.g. red for anger) and `shake`. See `examples/mahavir_chandkaushik/script.json` (put your `painting.jpg` beside it).
 - Real photos: put images next to the script and add `"image": "temple.jpg"` to a scene's `visual`. The photo fills the screen with a slow zoom. Use `"props": []` on that scene if you don't want emojis over it.
 
 ## Writing your own script by hand

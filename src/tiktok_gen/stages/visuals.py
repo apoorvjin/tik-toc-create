@@ -101,20 +101,63 @@ def _font(size: int, font_file: str = "Anton-Regular.ttf") -> ImageFont.FreeType
     return ImageFont.truetype(str(config.FONTS_DIR / font_file), size)
 
 
-def _photo(path: str) -> Image.Image:
-    """Cover-crop a photo to a slightly oversized 9:16 frame for a slow zoom."""
-    img = Image.open(path).convert("RGB")
-    tw, th = int(W * 1.1), int(H * 1.1)
-    s = max(tw / img.width, th / img.height)
-    img = img.resize((max(tw, round(img.width * s)), max(th, round(img.height * s))), Image.LANCZOS)
-    left, top = (img.width - tw) // 2, (img.height - th) // 2
-    img = img.crop((left, top, left + tw, top + th)).convert("RGBA")
-    # darken top and bottom so the headline and subtitles stay readable
-    ramp = np.concatenate([np.linspace(150, 0, th // 4), np.zeros(th - th // 4 - th * 2 // 5),
-                           np.linspace(0, 170, th * 2 // 5)])[:th]
-    alpha = np.repeat(ramp[:, None], tw, axis=1).astype(np.uint8)
-    shade = Image.fromarray(np.dstack([np.zeros_like(alpha)] * 3 + [alpha]), "RGBA")
-    return Image.alpha_composite(img, shade)
+def _ease(x: float) -> float:
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def _shade() -> Image.Image:
+    """Darken the top and bottom so headlines and subtitles stay readable on photos."""
+    ramp = np.concatenate([np.linspace(160, 0, H // 4), np.zeros(H - H // 4 - H * 2 // 5),
+                           np.linspace(0, 180, H * 2 // 5)])[:H]
+    alpha = np.repeat(ramp[:, None], W, axis=1).astype(np.uint8)
+    return Image.fromarray(np.dstack([np.zeros_like(alpha)] * 3 + [alpha]), "RGBA")
+
+
+class PhotoCamera:
+    """A virtual camera over a still image: zooms and pans a 9:16 window."""
+
+    def __init__(self, img: Image.Image, focus, focus_to, zoom, tint: str, shake: bool) -> None:
+        self.img = img
+        self.f0 = focus
+        self.f1 = focus_to or focus
+        self.z0, self.z1 = zoom
+        self.shake = shake
+        # tint + top/bottom shade merged into one overlay, composited once per frame
+        self.overlay = _photo_shade()
+        if tint:
+            self.overlay = Image.alpha_composite(Image.new("RGBA", (W, H), (*_rgb(tint), 70)), self.overlay)
+        ar = W / H
+        self.base_w = min(img.width, img.height * ar)  # widest 9:16 window that fits
+        self.base_h = self.base_w / ar
+
+    def view(self, progress: float, t: float) -> Image.Image:
+        e = _ease(progress)
+        z = self.z0 + (self.z1 - self.z0) * e
+        fx = self.f0[0] + (self.f1[0] - self.f0[0]) * e
+        fy = self.f0[1] + (self.f1[1] - self.f0[1]) * e
+        cw, ch = self.base_w / z, self.base_h / z
+        cx = min(max(fx * self.img.width, cw / 2), self.img.width - cw / 2)
+        cy = min(max(fy * self.img.height, ch / 2), self.img.height - ch / 2)
+        if self.shake:
+            amp = cw * 0.012
+            cx += amp * math.sin(t * 47.0) * math.sin(t * 3.1)
+            cy += amp * math.cos(t * 41.0) * math.sin(t * 2.3)
+        box = (max(0.0, cx - cw / 2), max(0.0, cy - ch / 2),
+               min(self.img.width, cx + cw / 2), min(self.img.height, cy + ch / 2))
+        frame = self.img.resize((W, H), Image.BICUBIC, box=box).convert("RGBA")
+        frame.alpha_composite(self.overlay)
+        return frame
+
+
+@lru_cache(maxsize=1)
+def _photo_shade() -> Image.Image:
+    return _shade()
+
+
+@lru_cache(maxsize=8)
+def _load_image(path: str) -> Image.Image:
+    return Image.open(path).convert("RGB")
 
 
 def _gradient(top: str, bottom: str, seed: int) -> Image.Image:
@@ -200,7 +243,11 @@ class StoryboardRenderer:
         self.scenes = {s.id: s for s in script.scenes}
         self.bg = {s.id: _gradient(*s.visual.background, seed=s.id) for s in script.scenes}
         self.captions = {s.id: _caption_layer(s.visual.caption, script.language) for s in script.scenes}
-        self.photos = {s.id: _photo(s.visual.image) for s in script.scenes if s.visual.image}
+        self.photos = {
+            s.id: PhotoCamera(_load_image(s.visual.image), s.visual.focus, s.visual.focus_to,
+                              s.visual.zoom, s.visual.tint, s.visual.shake)
+            for s in script.scenes if s.visual.image
+        }
         self.glows: dict[tuple[str, int], Image.Image] = {}
         self.env = self._envelope(voice, sample_rate)
         for s in script.scenes:
@@ -232,12 +279,9 @@ class StoryboardRenderer:
         timing = next(s for s in self.timeline.scenes if s.id == sid)
         local = t - timing.start
         photo = self.photos.get(sid)
-        if photo is not None:  # slow Ken Burns zoom across the scene
+        if photo is not None:
             span = max(0.1, timing.end - timing.start)
-            z = 1.0 + 0.09 * min(1.0, max(0.0, local / span))
-            cw, ch_ = int(photo.width / z), int(photo.height / z)
-            box = ((photo.width - cw) // 2, (photo.height - ch_) // 2)
-            canvas = photo.crop((box[0], box[1], box[0] + cw, box[1] + ch_)).resize((W, H), Image.BILINEAR)
+            canvas = photo.view(local / span, t)
         else:
             canvas = self.bg[sid].copy()
 

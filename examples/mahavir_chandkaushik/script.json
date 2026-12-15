@@ -1,0 +1,132 @@
+{
+  "title": "भगवान महावीर और भयानक नाग चंडकौशिक",
+  "slug": "mahavir-chandkaushik",
+  "language": "hi",
+  "speed": 1.08,
+  "characters": [
+    {"id": "narrator", "emoji": "", "voice": "hm_omega", "pitch": 1.0, "color": "#FFC233"},
+    {"id": "villager", "emoji": "", "voice": "hm_psi", "pitch": 1.05, "color": "#FF7A59"}
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "lines": [
+        {"speaker": "narrator", "text": "कल्पना कीजिए एक ऐसे भयानक नाग की, जिसके रास्ते में आने वाला कोई भी जीव जीवित नहीं बचता था!"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.40, 0.52], "zoom": [1.6, 2.1], "tint": "#7A0000",
+                 "caption": "भयानक नाग"}
+    },
+    {
+      "id": 2,
+      "lines": [
+        {"speaker": "narrator", "text": "उसके विष का इतना आतंक था, कि लोग उसके जंगल का नाम सुनते ही काँप उठते थे।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.20, 0.30], "focus_to": [0.30, 0.60], "zoom": [1.5, 1.4],
+                 "tint": "#1A1030", "caption": "जंगल का आतंक"}
+    },
+    {
+      "id": 3,
+      "lines": [
+        {"speaker": "narrator", "text": "लेकिन एक दिन उस जंगल में प्रवेश हुआ एक ऐसे महापुरुष का, जिनके हृदय में किसी के लिए भी भय या घृणा नहीं थी।"},
+        {"speaker": "narrator", "text": "वे थे भगवान महावीर!"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.68, 0.45], "focus_to": [0.75, 0.12], "zoom": [1.25, 2.0],
+                 "tint": "#FFB300"}
+    },
+    {
+      "id": 4,
+      "lines": [
+        {"speaker": "narrator", "text": "उस भयानक नाग का नाम था, चंडकौशिक।"},
+        {"speaker": "narrator", "text": "कहा जाता है कि वह अत्यंत क्रोधी और विषैला था। उसके भय से आसपास के लोग उस रास्ते से गुजरने की हिम्मत नहीं करते थे।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.30, 0.68], "focus_to": [0.40, 0.52], "zoom": [1.3, 1.9],
+                 "tint": "#7A0000", "caption": "चंडकौशिक"}
+    },
+    {
+      "id": 5,
+      "lines": [
+        {"speaker": "narrator", "text": "एक दिन भगवान महावीर उसी मार्ग से विहार करते हुए वहाँ पहुँचे।"},
+        {"speaker": "narrator", "text": "लोगों ने उन्हें रोकने की कोशिश की।"},
+        {"speaker": "villager", "text": "प्रभु! वहाँ मत जाइए! वहाँ चंडकौशिक नाम का भयानक नाग रहता है। वह किसी को जीवित नहीं छोड़ता!"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.70, 0.50], "focus_to": [0.55, 0.50], "zoom": [1.2, 1.0],
+                 "caption": "प्रभु! वहाँ मत जाइए!"}
+    },
+    {
+      "id": 6,
+      "lines": [
+        {"speaker": "narrator", "text": "लेकिन महावीर स्वामी शांत रहे।"},
+        {"speaker": "narrator", "text": "वे आगे बढ़ते गए, और एक स्थान पर ध्यान में लीन हो गए।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.75, 0.12], "zoom": [2.0, 2.35], "tint": "#FFB300"}
+    },
+    {
+      "id": 7,
+      "lines": [
+        {"speaker": "narrator", "text": "जब नाग ने अपनी जगह पर किसी को बैठे देखा, तो वह क्रोध से आगबबूला हो गया।"},
+        {"speaker": "narrator", "text": "उसने भगवान महावीर को डराने के लिए फुफकार मारी।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.40, 0.52], "zoom": [1.8, 2.6], "tint": "#9A0000", "shake": true,
+                 "caption": "फुफकार!"}
+    },
+    {
+      "id": 8,
+      "lines": [
+        {"speaker": "narrator", "text": "लेकिन महावीर के चेहरे पर तनिक भी भय नहीं था।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.75, 0.12], "zoom": [2.3, 2.6], "tint": "#FFB300"}
+    },
+    {
+      "id": 9,
+      "lines": [
+        {"speaker": "narrator", "text": "नाग ने अपने विष का प्रयोग किया, लेकिन भगवान महावीर की करुणा और समता अडिग रही।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.60, 0.86], "zoom": [2.2, 2.6], "caption": "करुणा और समता"}
+    },
+    {
+      "id": 10,
+      "lines": [
+        {"speaker": "narrator", "text": "तभी भगवान महावीर ने उस नाग के प्रति भी मैत्री और करुणा का भाव रखा।"},
+        {"speaker": "narrator", "text": "उनकी वाणी और अहिंसा के प्रभाव से, नाग के भीतर परिवर्तन होने लगा।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.50, 0.27], "focus_to": [0.45, 0.42], "zoom": [1.9, 1.5],
+                 "tint": "#FFD54F", "caption": "मैत्री और करुणा"}
+    },
+    {
+      "id": 11,
+      "lines": [
+        {"speaker": "narrator", "text": "जिस जीव के हृदय में केवल क्रोध और हिंसा थी, उसके भीतर भी पश्चाताप और शांति का भाव जागा।"},
+        {"speaker": "narrator", "text": "कहा जाता है कि चंडकौशिक ने अपनी भूल को समझा, और हिंसा का मार्ग छोड़ दिया।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.40, 0.52], "focus_to": [0.33, 0.62], "zoom": [2.1, 1.3],
+                 "tint": "#FFD54F", "caption": "हृदय परिवर्तन"}
+    },
+    {
+      "id": 12,
+      "lines": [
+        {"speaker": "narrator", "text": "दोस्तों!"},
+        {"speaker": "narrator", "text": "भगवान महावीर ने हमें सिखाया, कि सच्ची वीरता किसी को हराने में नहीं, बल्कि अपने क्रोध, अहंकार और हिंसा को जीतने में है।"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.5, 0.5], "zoom": [1.3, 1.0], "caption": "सच्ची वीरता"}
+    },
+    {
+      "id": 13,
+      "lines": [
+        {"speaker": "narrator", "text": "जिसके हृदय में करुणा होती है, वह शत्रु के भीतर भी परिवर्तन ला सकता है।"},
+        {"speaker": "narrator", "text": "यही है भगवान महावीर का संदेश।"},
+        {"speaker": "narrator", "text": "अहिंसा परमो धर्मः!"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.75, 0.12], "zoom": [1.6, 2.1], "tint": "#FFB300"}
+    },
+    {
+      "id": 14,
+      "lines": [
+        {"speaker": "narrator", "text": "अगर आपको भगवान महावीर की यह कथा अच्छी लगी हो, तो कमेंट में लिखिए, जय महावीर स्वामी!"}
+      ],
+      "visual": {"image": "painting.jpg", "focus": [0.5, 0.5], "zoom": [1.0, 1.08], "caption": "जय महावीर स्वामी"}
+    }
+  ],
+  "caption": "भगवान महावीर और भयानक नाग चंडकौशिक की कथा 🐍🙏 अहिंसा परमो धर्मः! कमेंट में लिखिए: जय महावीर स्वामी",
+  "hashtags": ["#mahavir", "#jainism", "#chandkaushik", "#ahimsa", "#jainstory", "#mahavirswami", "#jaijinendra", "#hindikahani"],
+  "music_mood": "dramatic"
+}
