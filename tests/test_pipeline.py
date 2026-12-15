@@ -74,3 +74,20 @@ def test_photo_camera_stays_inside_image_at_edges():
         frame = cam.view(p, p * 3)
         assert frame.size == (W, H)
         assert frame.getpixel((W // 2, H // 2))[2] > 0  # image content, not black padding
+
+
+def test_sprite_path_and_effects_draw():
+    from PIL import Image
+    from tiktok_gen.models import Sprite
+    from tiktok_gen.stages.effects import SceneEffects, heartbeat, sprite_pos
+    from tiktok_gen.stages.visuals import H, W, emoji_library
+
+    sp = Sprite(emoji="🕊️", path=[[0, 0], [1, 1]], start=0.2, end=0.6, hold=False)
+    assert sprite_pos(sp, 0.1) is None              # not yet launched
+    assert sprite_pos(sp, 0.2) == (0.0, 0.0)
+    assert sprite_pos(sp, 0.6) == (1.0, 1.0)
+    assert sprite_pos(sp, 0.9) is None              # flew away
+    assert 0 <= heartbeat(0.2) <= 1.6
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    SceneEffects(emoji_library(), seed=1).draw(canvas, ["rays", "petals", "sparkles", "embers"], t=2.0, local=2.0)
+    assert canvas.getbbox() is not None and canvas.convert("L").getextrema()[1] > 0

@@ -25,6 +25,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .. import config
 from ..models import Script, Timeline
+from .effects import SceneEffects, draw_sprites, heartbeat
 
 W, H = config.WIDTH, config.HEIGHT
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -131,9 +132,9 @@ class PhotoCamera:
         self.base_w = min(img.width, img.height * ar)  # widest 9:16 window that fits
         self.base_h = self.base_w / ar
 
-    def view(self, progress: float, t: float) -> Image.Image:
+    def view(self, progress: float, t: float, pulse: float = 0.0) -> Image.Image:
         e = _ease(progress)
-        z = self.z0 + (self.z1 - self.z0) * e
+        z = (self.z0 + (self.z1 - self.z0) * e) * (1 + 0.04 * pulse)
         fx = self.f0[0] + (self.f1[0] - self.f0[0]) * e
         fy = self.f0[1] + (self.f1[1] - self.f0[1]) * e
         cw, ch = self.base_w / z, self.base_h / z
@@ -157,7 +158,13 @@ def _photo_shade() -> Image.Image:
 
 @lru_cache(maxsize=8)
 def _load_image(path: str) -> Image.Image:
-    return Image.open(path).convert("RGB")
+    """Load once; small images are upscaled and sharpened so close zooms stay crisp."""
+    img = Image.open(path).convert("RGB")
+    factor = min(3.0, 2600 / max(1, min(img.width, img.height)))
+    if factor > 1.2:
+        img = img.resize((round(img.width * factor), round(img.height * factor)), Image.LANCZOS)
+        img = img.filter(ImageFilter.UnsharpMask(radius=2, percent=90, threshold=2))
+    return img
 
 
 def _gradient(top: str, bottom: str, seed: int) -> Image.Image:
@@ -249,6 +256,7 @@ class StoryboardRenderer:
             for s in script.scenes if s.visual.image
         }
         self.glows: dict[tuple[str, int], Image.Image] = {}
+        self.effects: dict[int, SceneEffects] = {}
         self.env = self._envelope(voice, sample_rate)
         for s in script.scenes:
             for e in [script.character(c).emoji for c in s.visual.show] + s.visual.props:
@@ -281,7 +289,8 @@ class StoryboardRenderer:
         photo = self.photos.get(sid)
         if photo is not None:
             span = max(0.1, timing.end - timing.start)
-            canvas = photo.view(local / span, t)
+            pulse = heartbeat(t) if "pulse" in scene.visual.fx else 0.0
+            canvas = photo.view(local / span, t, pulse)
         else:
             canvas = self.bg[sid].copy()
 
@@ -346,6 +355,14 @@ class StoryboardRenderer:
                     img = img.copy()
                     img.putalpha(img.getchannel("A").point(lambda a: int(a * 0.8)))
                 _paste_center(canvas, img, x, y)
+
+        # animated layers
+        span = max(0.1, timing.end - timing.start)
+        if scene.visual.sprites:
+            draw_sprites(canvas, self.lib, scene.visual.sprites, local / span, t)
+        if scene.visual.fx:
+            fx = self.effects.setdefault(sid, SceneEffects(self.lib, seed=sid))
+            fx.draw(canvas, scene.visual.fx, t, local)
 
         # headline
         cap = self.captions[sid]

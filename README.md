@@ -67,6 +67,8 @@ To post it: AirDrop the `.mp4` to your phone (or open tiktok.com/upload on the M
 - Set `"language": "hi"` in the script to get Hindi voices (`hm_omega`, `hm_psi`, `hf_alpha`, `hf_beta`) and Devanagari subtitles (Mukta font). See `examples/hanuman_tal_jain_mandir.json`.
 - Longer narrations: pass `--max-seconds`, e.g. `tiktok-gen make --script examples/hanuman_tal_jain_mandir.json --max-seconds 180`.
 - Paintings and photos with camera moves: each scene can set `focus` ([x, y] from 0 to 1), `focus_to` (pan target), `zoom` ([start, end]), `tint` (colour wash, e.g. red for anger) and `shake`. See `examples/mahavir_chandkaushik/script.json` (put your `painting.jpg` beside it).
+- Animation on top of an image: `fx` adds `petals` (flower shower), `sparkles`, `rays` (divine light), `embers` (tension) or `pulse` (heartbeat zoom). `sprites` makes an emoji fly along a path, e.g. a dove flying in: `{"emoji": "🕊️", "path": [[-0.2, 0.2], [0.45, 0.6]], "start": 0.1, "end": 0.6, "flip": true, "flap": true}`. See `examples/meghrath/script.json`.
+- Small images are upscaled and sharpened automatically so close zooms stay crisp.
 - Real photos: put images next to the script and add `"image": "temple.jpg"` to a scene's `visual`. The photo fills the screen with a slow zoom. Use `"props": []` on that scene if you don't want emojis over it.
 
 ## Writing your own script by hand

@@ -44,6 +44,21 @@ class Line(BaseModel):
     text: str = Field(min_length=1, description="exact words spoken")
 
 
+class Sprite(BaseModel):
+    """An emoji that moves along a path on screen, e.g. a bird flying in."""
+    emoji: str
+    path: list[list[float]] = Field(min_length=2, description="screen points [x, y], 0-1 (may go off-screen)")
+    start: float = Field(0.0, ge=0, le=1, description="scene progress when it starts moving")
+    end: float = Field(0.5, ge=0, le=1, description="scene progress when it arrives")
+    size: int = Field(260, ge=40, le=900)
+    flip: bool = Field(False, description="mirror horizontally")
+    flap: bool = Field(False, description="wing-flap squash while moving")
+    hold: bool = Field(True, description="stay at the last point after arriving")
+
+
+FX = Literal["petals", "sparkles", "rays", "embers", "pulse"]
+
+
 class Visual(BaseModel):
     background: list[str] = Field(
         default_factory=lambda: ["#1E2A78", "#7B4BC4"],
@@ -60,6 +75,10 @@ class Visual(BaseModel):
                               description="[start, end] zoom; 1 = the widest 9:16 view of the image")
     tint: str = Field("", description="optional #RRGGBB colour wash, e.g. red for anger, gold for calm")
     shake: bool = Field(False, description="camera shake, for shocking moments")
+    fx: list[FX] = Field(default_factory=list,
+                         description="animated layers: petals (flower shower), sparkles, rays (divine light), "
+                                     "embers (tension), pulse (heartbeat zoom)")
+    sprites: list[Sprite] = Field(default_factory=list)
 
     @field_validator("focus", "focus_to")
     @classmethod

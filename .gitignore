@@ -5,3 +5,4 @@ __pycache__/
 runs/
 .env
 examples/mahavir_chandkaushik/*.jpg
+examples/meghrath/*.jpg
