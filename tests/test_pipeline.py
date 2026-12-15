@@ -51,3 +51,15 @@ def test_llm_retries_until_valid(monkeypatch):
     monkeypatch.setattr(script_stage, "_chat", lambda messages, schema: next(replies))
     s = script_stage.generate("Johnny Johnny Yes Papa")
     assert s.title == "Johnny Johnny Yes Papa"
+
+
+def test_hindi_danda_ends_a_chunk_and_font_has_no_spacing():
+    words = [_w("पुराना", 0), _w("है।", 0.3), _w("जी", 1), _w("हाँ,", 1.2)]
+    assert [[w.word for w in c] for c in subtitles.chunk_words(words)] == [["पुराना", "है।"], ["जी", "हाँ,"]]
+    from tiktok_gen import config
+    assert config.LANGUAGES["hi"]["spacing"] == 0  # libass breaks Devanagari otherwise
+
+
+def test_hindi_example_is_valid():
+    s = script_stage.load(EXAMPLE.parent / "hanuman_tal_jain_mandir.json")
+    assert s.language == "hi" and len(s.scenes) == 10

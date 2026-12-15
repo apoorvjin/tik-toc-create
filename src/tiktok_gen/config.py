@@ -9,7 +9,14 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 ASSETS_DIR = REPO_ROOT / "assets"
 FONTS_DIR = ASSETS_DIR / "fonts"
 MUSIC_DIR = ASSETS_DIR / "music"  # optional: assets/music/<mood>/*.mp3|wav
-SUBTITLE_FONT = "Anton"
+
+# Per-language settings: Kokoro language code, voices, and a font with the right script.
+LANGUAGES = {
+    "en": {"kokoro": "en-us", "font": "Anton", "font_file": "Anton-Regular.ttf", "upper": True,
+           "sub_size": 110, "spacing": 2},
+    "hi": {"kokoro": "hi", "font": "Mukta ExtraBold", "font_file": "Mukta-ExtraBold.ttf", "upper": False,
+           "sub_size": 100, "spacing": 0},  # libass breaks Devanagari shaping if spacing != 0
+}
 
 # Large downloaded files (models, emoji artwork) live outside the repo.
 HOME = Path(os.environ.get("TIKTOK_GEN_HOME", Path.home() / ".tiktok-gen"))

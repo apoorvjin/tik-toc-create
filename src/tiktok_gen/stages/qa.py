@@ -23,7 +23,7 @@ def _loudness(path: Path) -> float | None:
     return float(m[-1]) if m else None
 
 
-def run(video: Path, run_dir: Path) -> dict:
+def run(video: Path, run_dir: Path, lo: float = config.MIN_SECONDS, hi: float = config.MAX_SECONDS) -> dict:
     info = _probe(video)
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
     a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
@@ -31,7 +31,7 @@ def run(video: Path, run_dir: Path) -> dict:
     lufs = _loudness(video)
     size_mb = video.stat().st_size / 1e6
     checks = {
-        "duration_30_45s": config.MIN_SECONDS - 0.5 <= duration <= config.MAX_SECONDS + 0.5,
+        f"duration_{lo:g}_{hi:g}s": lo - 0.5 <= duration <= hi + 0.5,
         "vertical_1080x1920": (v["width"], v["height"]) == (config.WIDTH, config.HEIGHT),
         "h264": v["codec_name"] == "h264",
         "has_audio": a is not None,

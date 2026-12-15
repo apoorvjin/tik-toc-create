@@ -52,6 +52,7 @@ class Visual(BaseModel):
     show: list[str] = Field(default_factory=list, description="character ids on screen, left to right (max 3)")
     props: list[str] = Field(default_factory=list, description="up to 4 emoji objects in the scene")
     caption: str = Field("", description="optional short headline shown at the top (max ~5 words)")
+    image: str = Field("", description="optional path to a photo for this scene (shown with a slow zoom)")
     search_terms: list[str] = Field(default_factory=list, description="stock-footage search terms (future use)")
 
     @field_validator("background")
@@ -82,6 +83,9 @@ class Scene(BaseModel):
 
 class Script(BaseModel):
     title: str
+    slug: str = Field("", description="optional ASCII file name for the video")
+    language: Literal["en", "hi"] = "en"
+    speed: float = Field(1.0, ge=0.7, le=1.4, description="base speaking speed")
     characters: list[Character] = Field(min_length=1)
     scenes: list[Scene] = Field(min_length=2, max_length=10)
     caption: str = Field("", description="TikTok post caption")

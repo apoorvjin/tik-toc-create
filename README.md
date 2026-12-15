@@ -62,10 +62,16 @@ To post it: AirDrop the `.mp4` to your phone (or open tiktok.com/upload on the M
 6. **Visuals:** an animated storybook made with [Noto Emoji](https://github.com/googlefonts/noto-emoji) artwork. The character who is talking glows and bounces with their voice.
 7. **Checks:** length, resolution, codec, loudness and file size.
 
+## Hindi videos and your own photos
+
+- Set `"language": "hi"` in the script to get Hindi voices (`hm_omega`, `hm_psi`, `hf_alpha`, `hf_beta`) and Devanagari subtitles (Mukta font). See `examples/hanuman_tal_jain_mandir.json`.
+- Longer narrations: pass `--max-seconds`, e.g. `tiktok-gen make --script examples/hanuman_tal_jain_mandir.json --max-seconds 180`.
+- Real photos: put images next to the script and add `"image": "temple.jpg"` to a scene's `visual`. The photo fills the screen with a slow zoom. Use `"props": []` on that scene if you don't want emojis over it.
+
 ## Writing your own script by hand
 
 Copy `examples/johnny_johnny.json` and edit it. Characters each have an emoji, a voice, a pitch, a subtitle colour and a size (`scale`). Each scene lists its spoken lines and what is on screen. Available voices include `af_heart`, `af_bella`, `af_sarah`, `af_sky`, `am_michael`, `am_adam`, `am_puck`, `bf_emma` and `bm_george`.
 
 ## Licences
 
-Code: this repository. Voice model: Kokoro-82M (Apache 2.0). Emoji artwork: Noto Emoji (Apache 2.0). Subtitle font: Anton (SIL OFL, `assets/fonts/Anton-OFL.txt`).
+Code: this repository. Voice model: Kokoro-82M (Apache 2.0). Emoji artwork: Noto Emoji (Apache 2.0). Fonts: Anton and Mukta (SIL OFL, `assets/fonts/*-OFL.txt`).

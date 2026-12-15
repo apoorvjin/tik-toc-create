@@ -81,19 +81,20 @@ def _trim(audio: np.ndarray, thresh: float = 0.01) -> np.ndarray:
 
 
 @lru_cache(maxsize=512)
-def _synth_cached(text: str, voice: str, speed: float, pitch: float) -> np.ndarray:
-    audio, sr = _kokoro().create(text, voice=voice, speed=speed, lang="en-us")
+def _synth_cached(text: str, voice: str, speed: float, pitch: float, lang: str) -> np.ndarray:
+    audio, sr = _kokoro().create(text, voice=voice, speed=speed, lang=lang)
     assert sr == SR, f"unexpected sample rate {sr}"
     return _trim(_pitch_shift(audio.astype(np.float32), pitch))
 
 
 def _voice_lines(script: Script, speed: float) -> list[VoicedLine]:
+    lang = config.LANGUAGES[script.language]["kokoro"]
     out = []
     for scene in script.scenes:
         for line in scene.lines:
             ch = script.character(line.speaker)
             out.append(VoicedLine(scene.id, line.speaker, line.text,
-                                  _synth_cached(line.text, ch.voice, speed, ch.pitch)))
+                                  _synth_cached(line.text, ch.voice, round(speed, 3), ch.pitch, lang)))
     return out
 
 
@@ -107,7 +108,8 @@ def _layout_seconds(lines: list[VoicedLine], gap_scale: float, tail: float) -> f
 def fit_duration(script: Script, lo: float = config.MIN_SECONDS, hi: float = config.MAX_SECONDS):
     """Pick speech speed, pause length and tail so the video lands in [lo, hi]."""
     last = 0.0
-    for speed in (1.0, 0.92, 0.85, 1.1, 1.2):
+    for factor in (1.0, 0.92, 0.85, 1.1, 1.2):
+        speed = script.speed * factor
         lines = _voice_lines(script, speed)
         for gap_scale, tail in ((1.0, TAIL), (1.4, 1.8), (1.8, 2.5), (0.7, 1.0)):
             last = _layout_seconds(lines, gap_scale, tail)
@@ -121,15 +123,15 @@ def fit_duration(script: Script, lo: float = config.MIN_SECONDS, hi: float = con
 
 # ---------- word timings ----------
 
-_PUNCT_PAUSE = re.compile(r"[,.!?;:…]+[\"')\]]*$")
+_PUNCT_PAUSE = re.compile(r"[,.!?;:…।]+[\"')\]]*$")
 
 
-def _phoneme_weight(word: str) -> float:
+def _phoneme_weight(word: str, lang: str = "en-us") -> float:
     core = re.sub(r"[^\w']", "", word)
     if not core:
         return 0.5
     try:
-        return max(1.0, len(_kokoro().tokenizer.phonemize(core, "en-us")))
+        return max(1.0, len(_kokoro().tokenizer.phonemize(core, lang)))
     except Exception:  # tokenizer unavailable: letters are a fine proxy
         return max(1.0, len(core))
 
@@ -152,11 +154,11 @@ def _silences(audio: np.ndarray, min_len: float = 0.06, thresh: float = 0.012) -
     return out
 
 
-def word_timings(text: str, audio: np.ndarray) -> list[tuple[str, float, float]]:
+def word_timings(text: str, audio: np.ndarray, lang: str = "en-us") -> list[tuple[str, float, float]]:
     """Return (word, start, end) relative to the start of this line's audio."""
     words = text.split()
     dur = len(audio) / SR
-    weights = [_phoneme_weight(w) for w in words]
+    weights = [_phoneme_weight(w, lang) for w in words]
     total_w = sum(weights)
 
     # Anchors: word indices that end with punctuation (not the last word) where
@@ -204,7 +206,7 @@ def build_timeline(script: Script, lines: list[VoicedLine], gap_scale: float, ta
         chunks.append(v.audio)
         t += len(v.audio) / SR
         line_timings.append(LineTiming(scene_id=v.scene_id, speaker=v.speaker, text=v.text, start=start, end=t))
-        for w, ws, we in word_timings(v.text, v.audio):
+        for w, ws, we in word_timings(v.text, v.audio, config.LANGUAGES[script.language]["kokoro"]):
             words.append(WordTiming(word=w, start=start + ws, end=start + we, scene_id=v.scene_id,
                                     line_index=i, speaker=v.speaker))
         scene_bounds.setdefault(v.scene_id, [start, t])[1] = t
@@ -222,11 +224,12 @@ def build_timeline(script: Script, lines: list[VoicedLine], gap_scale: float, ta
     return audio, Timeline(duration=duration, scenes=scenes, lines=line_timings, words=words)
 
 
-def run(script: Script, run_dir: Path) -> tuple[Path, Timeline]:
-    lines, gap_scale, tail, speed = fit_duration(script)
+def run(script: Script, run_dir: Path, lo: float = config.MIN_SECONDS,
+        hi: float = config.MAX_SECONDS) -> tuple[Path, Timeline]:
+    lines, gap_scale, tail, speed = fit_duration(script, lo, hi)
     audio, timeline = build_timeline(script, lines, gap_scale, tail)
     path = run_dir / "voiceover.wav"
     sf.write(path, audio, SR)
     (run_dir / "timeline.json").write_text(timeline.model_dump_json(indent=2))
-    print(f"  voiceover {timeline.duration:.1f}s (speed {speed}, pauses x{gap_scale})")
+    print(f"  voiceover {timeline.duration:.1f}s (speed {speed:.2f}, pauses x{gap_scale})")
     return path, timeline

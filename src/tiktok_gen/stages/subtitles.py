@@ -41,7 +41,7 @@ def chunk_words(words: list[WordTiming], max_words: int = MAX_WORDS) -> list[lis
             chunks.append(cur)
             cur = []
         cur.append(w)
-        if re.search(r"[,.!?;:…]$", w.word.rstrip("\"')")):
+        if re.search(r"[,.!?;:…।]$", w.word.rstrip("\"')")):
             chunks.append(cur)
             cur = []
     if cur:
@@ -50,6 +50,7 @@ def chunk_words(words: list[WordTiming], max_words: int = MAX_WORDS) -> list[lis
 
 
 def build_ass(script: Script, timeline: Timeline) -> str:
+    lang = config.LANGUAGES[script.language]
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {config.WIDTH}
@@ -59,7 +60,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Word,{config.SUBTITLE_FONT},110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,1,7,3,5,90,90,0,1
+Style: Word,{lang["font"]},{lang["sub_size"]},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,{lang["spacing"]},0,1,7,3,5,90,90,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -78,7 +79,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 continue
             parts = []
             for k, other in enumerate(chunk):
-                text = _clean(other.word.upper())
+                text = _clean(other.word.upper() if lang["upper"] else other.word)
                 if k == wi:
                     parts.append(f"{{\\c{colour}\\fscx112\\fscy112}}{text}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
                 else:

@@ -97,8 +97,24 @@ def _rgb(hex_: str) -> tuple[int, int, int]:
     return tuple(int(hex_[i: i + 2], 16) for i in (1, 3, 5))  # type: ignore[return-value]
 
 
-def _font(size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(config.FONTS_DIR / "Anton-Regular.ttf"), size)
+def _font(size: int, font_file: str = "Anton-Regular.ttf") -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(config.FONTS_DIR / font_file), size)
+
+
+def _photo(path: str) -> Image.Image:
+    """Cover-crop a photo to a slightly oversized 9:16 frame for a slow zoom."""
+    img = Image.open(path).convert("RGB")
+    tw, th = int(W * 1.1), int(H * 1.1)
+    s = max(tw / img.width, th / img.height)
+    img = img.resize((max(tw, round(img.width * s)), max(th, round(img.height * s))), Image.LANCZOS)
+    left, top = (img.width - tw) // 2, (img.height - th) // 2
+    img = img.crop((left, top, left + tw, top + th)).convert("RGBA")
+    # darken top and bottom so the headline and subtitles stay readable
+    ramp = np.concatenate([np.linspace(150, 0, th // 4), np.zeros(th - th // 4 - th * 2 // 5),
+                           np.linspace(0, 170, th * 2 // 5)])[:th]
+    alpha = np.repeat(ramp[:, None], tw, axis=1).astype(np.uint8)
+    shade = Image.fromarray(np.dstack([np.zeros_like(alpha)] * 3 + [alpha]), "RGBA")
+    return Image.alpha_composite(img, shade)
 
 
 def _gradient(top: str, bottom: str, seed: int) -> Image.Image:
@@ -131,18 +147,19 @@ def _glow(size: int, colour: str) -> Image.Image:
     return g.filter(ImageFilter.GaussianBlur(size * 0.09))
 
 
-def _caption_layer(text: str) -> Image.Image | None:
+def _caption_layer(text: str, lang: str = "en") -> Image.Image | None:
     if not text.strip():
         return None
-    text = text.upper()
+    spec = config.LANGUAGES[lang]
+    text = text.upper() if spec["upper"] else text
     size = 104
     while size > 50:
-        font = _font(size)
+        font = _font(size, spec["font_file"])
         lines = _wrap(text, font, W - 160)
         if len(lines) <= 2:
             break
         size -= 8
-    layer = Image.new("RGBA", (W, 2 * size + 120), (0, 0, 0, 0))
+    layer = Image.new("RGBA", (W, int(2.4 * size) + 120), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     y = 20
     for ln in lines:
@@ -182,7 +199,8 @@ class StoryboardRenderer:
         self.lib = emoji_library()
         self.scenes = {s.id: s for s in script.scenes}
         self.bg = {s.id: _gradient(*s.visual.background, seed=s.id) for s in script.scenes}
-        self.captions = {s.id: _caption_layer(s.visual.caption) for s in script.scenes}
+        self.captions = {s.id: _caption_layer(s.visual.caption, script.language) for s in script.scenes}
+        self.photos = {s.id: _photo(s.visual.image) for s in script.scenes if s.visual.image}
         self.glows: dict[tuple[str, int], Image.Image] = {}
         self.env = self._envelope(voice, sample_rate)
         for s in script.scenes:
@@ -213,10 +231,32 @@ class StoryboardRenderer:
         scene = self.scenes[sid]
         timing = next(s for s in self.timeline.scenes if s.id == sid)
         local = t - timing.start
-        canvas = self.bg[sid].copy()
+        photo = self.photos.get(sid)
+        if photo is not None:  # slow Ken Burns zoom across the scene
+            span = max(0.1, timing.end - timing.start)
+            z = 1.0 + 0.09 * min(1.0, max(0.0, local / span))
+            cw, ch_ = int(photo.width / z), int(photo.height / z)
+            box = ((photo.width - cw) // 2, (photo.height - ch_) // 2)
+            canvas = photo.crop((box[0], box[1], box[0] + cw, box[1] + ch_)).resize((W, H), Image.BILINEAR)
+        else:
+            canvas = self.bg[sid].copy()
+
+        props = list(scene.visual.props)
+        has_chars = any(self.script.character(c).emoji for c in scene.visual.show)
+        if props and not has_chars and photo is None:
+            # no characters on screen: the first prop is the hero of the scene
+            hero = props.pop(0)
+            pop = _ease_back((local - XFADE / 2) / POP)
+            if pop > 0.01:
+                breathe = 1 + 0.035 * math.sin(t * 2.4) + 0.08 * min(1.0, local / 6)
+                img = self.lib.get(hero, 560 * breathe * pop)
+                if img is not None:
+                    gsize = 900
+                    glow = self.glows.setdefault(("#FFFFFF", gsize), _glow(gsize, "#FFFFFF"))
+                    _paste_center(canvas, glow, W / 2, CHAR_Y - 50)
+                    _paste_center(canvas, img, W / 2, CHAR_Y - 50 + 12 * math.sin(t * 1.7))
 
         # props: floating row, popping in one after another
-        props = scene.visual.props
         psize = 230 if len(props) <= 2 else 190
         for i, p in enumerate(props):
             pop = _ease_back((local - XFADE / 2 - 0.15 - i * 0.12) / POP)
@@ -288,7 +328,7 @@ class StoryboardRenderer:
     def cover(self, title: str) -> Image.Image:
         first = self.timeline.scenes[0]
         img = self.render_scene(first.id, min(first.end - 0.1, first.start + 1.2)).copy()
-        cap = _caption_layer(title)
+        cap = _caption_layer(title, self.script.language)
         if cap is not None:
             img.alpha_composite(cap, (0, 1350))
         return img.convert("RGB")

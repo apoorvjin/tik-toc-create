@@ -38,7 +38,15 @@ Rules:
 
 
 def load(path: Path) -> Script:
-    return Script.model_validate_json(Path(path).read_text(encoding="utf-8"))
+    path = Path(path)
+    script = Script.model_validate_json(path.read_text(encoding="utf-8"))
+    for scene in script.scenes:  # photo paths are relative to the script file
+        if scene.visual.image:
+            img = (path.parent / scene.visual.image).expanduser().resolve()
+            if not img.exists():
+                raise FileNotFoundError(f"scene {scene.id}: image not found: {img}")
+            scene.visual.image = str(img)
+    return script
 
 
 def _chat(messages: list[dict], schema: dict) -> str:
