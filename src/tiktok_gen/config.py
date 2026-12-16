@@ -35,6 +35,22 @@ DOWNLOADS = {
 # Noto Emoji artwork (Apache 2.0) packaged as one SVG sprite on npm.
 EMOJI_TARBALL = "https://registry.npmjs.org/@svgmoji/noto/-/noto-3.2.0.tgz"
 
+# Local image generation with stable-diffusion.cpp, the engine Open-Generative-AI bundles.
+# Settings mirror that app's catalog (electron/lib/modelCatalog.js, localInference.js).
+SDCPP_BIN = os.environ.get("SDCPP_BIN", "")  # optional explicit path to the sd / sd-cli binary
+SDCPP_DIR = HOME / "bin" / "sdcpp"  # where `tiktok-gen setup --images` unpacks it
+IMAGE_CACHE = HOME / "cache" / "images"
+IMAGE_MODELS = {
+    "dreamshaper-8": {
+        "file": MODELS_DIR / "DreamShaper_8_pruned.safetensors",
+        "url": "https://huggingface.co/Lykon/DreamShaper/resolve/main/DreamShaper_8_pruned.safetensors",
+        "steps": 20, "cfg": 7.5, "sampler": "euler_a", "size": (512, 896),
+    },
+}
+IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "dreamshaper-8")
+SDCPP_MAC_ZIP = ("https://github.com/Anil-matcha/Open-Generative-AI/releases/download/"
+                 "v1.0.3-binaries/sd-cli-metal-macos-arm64.zip")
+
 # Video format
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 MIN_SECONDS, MAX_SECONDS = 30.0, 45.0

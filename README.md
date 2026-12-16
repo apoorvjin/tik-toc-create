@@ -71,6 +71,22 @@ To post it: AirDrop the `.mp4` to your phone (or open tiktok.com/upload on the M
 - Small images are upscaled and sharpened automatically so close zooms stay crisp.
 - Real photos: put images next to the script and add `"image": "temple.jpg"` to a scene's `visual`. The photo fills the screen with a slow zoom. Use `"props": []` on that scene if you don't want emojis over it.
 
+## AI-generated scene images (free, local)
+
+Give a scene a `prompt` instead of an `image`, and the pipeline paints it with
+[stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp), the local engine bundled by
+[Open-Generative-AI](https://github.com/Anil-matcha/Open-Generative-AI), using the same model and settings
+as its "Local Models" mode (Dreamshaper 8, 20 steps, CFG 7.5, euler_a, 512x896). No API key, no cost.
+
+```bash
+tiktok-gen setup --images    # ~2.1 GB model + the Metal engine build for Apple Silicon
+tiktok-gen make --script examples/meghrath_ai/script.json --max-seconds 240
+```
+
+`image_style` (script level) is added to every prompt so all scenes share one look. Scenes with the same
+prompt reuse one picture, and every picture is cached in `~/.tiktok-gen/cache/images`, so re-runs are fast.
+On an M1 expect very roughly 20-60 s per image; this was tested on a Linux CPU build, not yet on a Mac.
+
 ## Writing your own script by hand
 
 Copy `examples/johnny_johnny.json` and edit it. Characters each have an emoji, a voice, a pitch, a subtitle colour and a size (`scale`). Each scene lists its spoken lines and what is on screen. Available voices include `af_heart`, `af_bella`, `af_sarah`, `af_sky`, `am_michael`, `am_adam`, `am_puck`, `bf_emma` and `bm_george`.

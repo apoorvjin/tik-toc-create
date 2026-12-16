@@ -41,3 +41,37 @@ def ensure_assets(force: bool = False) -> None:
 
 def missing_assets() -> list[Path]:
     return [p for p in [*config.DOWNLOADS, config.EMOJI_SPRITE] if not p.exists()]
+
+
+def ensure_image_engine(force: bool = False) -> None:
+    """Download the Dreamshaper 8 model and, on Apple Silicon, Open-Generative-AI's
+    Metal build of stable-diffusion.cpp."""
+    import platform
+    import stat
+    import zipfile
+
+    spec = config.IMAGE_MODELS[config.IMAGE_MODEL]
+    if force or not spec["file"].exists():
+        _download(spec["url"], spec["file"])
+    if config.SDCPP_BIN:
+        return
+    from .stages.imagegen import find_binary
+
+    if find_binary() is not None and not force:
+        return
+    if platform.system() == "Darwin" and platform.machine() == "arm64":
+        zpath = config.SDCPP_DIR / "sd-metal.zip"
+        _download(config.SDCPP_MAC_ZIP, zpath)
+        with zipfile.ZipFile(zpath) as z:
+            z.extractall(config.SDCPP_DIR)
+        zpath.unlink()
+        for f in config.SDCPP_DIR.rglob("*"):
+            if f.is_file() and (f.name in ("sd", "sd-cli") or f.suffix == ".dylib"):
+                f.chmod(f.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        if find_binary() is None:
+            raise RuntimeError(f"Downloaded engine but found no sd/sd-cli binary in {config.SDCPP_DIR}")
+    else:
+        raise RuntimeError(
+            "No prebuilt engine for this platform. Build stable-diffusion.cpp "
+            "(github.com/leejet/stable-diffusion.cpp) and set SDCPP_BIN to its sd-cli binary."
+        )

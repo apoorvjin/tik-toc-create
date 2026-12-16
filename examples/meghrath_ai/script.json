@@ -1,0 +1,597 @@
+{
+  "title": "राजा मेघरथ का अद्भुत बलिदान",
+  "slug": "raja-meghrath-ai",
+  "language": "hi",
+  "speed": 1.08,
+  "characters": [
+    {
+      "id": "narrator",
+      "emoji": "",
+      "voice": "hm_omega",
+      "pitch": 1.0,
+      "color": "#FFC233"
+    },
+    {
+      "id": "baaz",
+      "emoji": "",
+      "voice": "hm_psi",
+      "pitch": 0.82,
+      "color": "#FF5A4E"
+    },
+    {
+      "id": "raja",
+      "emoji": "",
+      "voice": "hm_psi",
+      "pitch": 1.0,
+      "color": "#6EC6FF"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "क्या कोई राजा एक छोटे से कबूतर की जान बचाने के लिए, अपना पूरा शरीर दाँव पर लगा सकता है?"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "zoom": [
+          1.25,
+          1.05
+        ],
+        "fx": [
+          "pulse"
+        ],
+        "caption": "एक कबूतर की जान",
+        "prompt": "close-up of a frightened grey pigeon with wide eyes, feathers ruffled, ornate Indian palace interior"
+      }
+    },
+    {
+      "id": 2,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "क्या एक राजा अपने जीवन से भी अधिक मूल्य, किसी बेजुबान जीव की जान को दे सकता है?"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "caption": "जीवन से भी अधिक?",
+        "prompt": "portrait of a noble young Indian king wearing a golden crown and jewels, calm compassionate face, royal palace"
+      }
+    },
+    {
+      "id": 3,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "जैन धर्म में वर्णित राजा मेघरथ की यह कथा, आपको अंदर तक झकझोर देगी!"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "zoom": [
+          1.2,
+          1.0
+        ],
+        "fx": [
+          "sparkles"
+        ],
+        "caption": "राजा मेघरथ का अद्भुत बलिदान",
+        "prompt": "grand ancient Indian royal court, king seated on a golden throne, courtiers standing with folded hands, ornate pillars and arches"
+      }
+    },
+    {
+      "id": 4,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "प्राचीन समय की बात है। राजा मेघरथ अपने न्याय, दया और अहिंसा के लिए प्रसिद्ध थे।"
+        },
+        {
+          "speaker": "narrator",
+          "text": "एक दिन वे अपने राजदरबार में बैठे थे।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.3,
+          0.5
+        ],
+        "focus_to": [
+          0.7,
+          0.5
+        ],
+        "zoom": [
+          1.2,
+          1.2
+        ],
+        "caption": "राजदरबार",
+        "prompt": "grand ancient Indian royal court, king seated on a golden throne, courtiers standing with folded hands, ornate pillars and arches"
+      }
+    },
+    {
+      "id": 5,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "अचानक एक डरा हुआ कबूतर उड़ता हुआ आया, और राजा की गोद में छिप गया।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "zoom": [
+          1.0,
+          1.15
+        ],
+        "caption": "डरा हुआ कबूतर",
+        "sprites": [
+          {
+            "emoji": "🕊️",
+            "path": [
+              [
+                -0.25,
+                0.22
+              ],
+              [
+                0.25,
+                0.3
+              ],
+              [
+                0.45,
+                0.58
+              ]
+            ],
+            "start": 0.05,
+            "end": 0.6,
+            "size": 280,
+            "flip": true,
+            "flap": true
+          }
+        ],
+        "prompt": "a grey pigeon flying towards a kind Indian king seated on a golden throne, royal court, motion"
+      }
+    },
+    {
+      "id": 6,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "उसके पीछे एक विशाल बाज भी वहाँ पहुँच गया।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "zoom": [
+          1.0,
+          1.25
+        ],
+        "tint": "#5A0000",
+        "fx": [
+          "embers"
+        ],
+        "caption": "विशाल बाज!",
+        "sprites": [
+          {
+            "emoji": "🦅",
+            "path": [
+              [
+                1.3,
+                0.05
+              ],
+              [
+                0.5,
+                0.36
+              ],
+              [
+                -0.4,
+                0.5
+              ]
+            ],
+            "start": 0.0,
+            "end": 0.55,
+            "size": 420,
+            "flap": true,
+            "hold": false
+          }
+        ],
+        "prompt": "a fierce large hawk with spread wings and sharp talons, dark stormy sky, intense glowing eyes, dramatic"
+      }
+    },
+    {
+      "id": 7,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "बाज ने राजा से कहा,"
+        },
+        {
+          "speaker": "baaz",
+          "text": "राजन! यह मेरा शिकार है। इसे मुझे सौंप दीजिए। यह मेरा भोजन है।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "zoom": [
+          1.1,
+          1.3
+        ],
+        "tint": "#7A0000",
+        "fx": [
+          "pulse"
+        ],
+        "caption": "यह मेरा शिकार है!",
+        "prompt": "close-up of a fierce hawk head with open beak, menacing eyes, dark palace interior, dramatic light"
+      }
+    },
+    {
+      "id": 8,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "राजा मेघरथ ने शांत स्वर में उत्तर दिया,"
+        },
+        {
+          "speaker": "raja",
+          "text": "यह जीव मेरी शरण में आया है। मैं इसकी रक्षा अवश्य करूँगा।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "zoom": [
+          1.0,
+          1.2
+        ],
+        "tint": "#FFB300",
+        "fx": [
+          "rays"
+        ],
+        "caption": "शरणागत की रक्षा",
+        "prompt": "Indian king gently holding a small grey pigeon to his chest, protective, warm golden light, palace"
+      }
+    },
+    {
+      "id": 9,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "बाज बोला,"
+        },
+        {
+          "speaker": "baaz",
+          "text": "महाराज! यदि आप इसे नहीं देंगे, तो मैं भूखा मर जाऊँगा। क्या मेरी भूख का कोई महत्व नहीं?"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "focus_to": [
+          0.5,
+          0.4
+        ],
+        "zoom": [
+          1.25,
+          1.1
+        ],
+        "tint": "#5A0000",
+        "fx": [
+          "embers"
+        ],
+        "caption": "मेरी भूख का क्या?",
+        "prompt": "a fierce large hawk with spread wings and sharp talons, dark stormy sky, intense glowing eyes, dramatic"
+      }
+    },
+    {
+      "id": 10,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "राजा कुछ क्षण मौन रहे।"
+        },
+        {
+          "speaker": "narrator",
+          "text": "उनके सामने एक कठिन प्रश्न था। एक जीव की रक्षा करते हुए, दूसरे जीव को भूखा कैसे रखा जाए?"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.4
+        ],
+        "zoom": [
+          1.0,
+          1.25
+        ],
+        "fx": [
+          "pulse"
+        ],
+        "caption": "कठिन प्रश्न",
+        "prompt": "Indian king deep in thought, serious expression, dim royal court lit by oil lamps"
+      }
+    },
+    {
+      "id": 11,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "राजा ने कहा,"
+        },
+        {
+          "speaker": "raja",
+          "text": "मैं तुम्हें कबूतर के बराबर अपने शरीर का मांस दूँगा, लेकिन इस निर्दोष जीव की हत्या नहीं होने दूँगा।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "zoom": [
+          1.15,
+          1.35
+        ],
+        "tint": "#FFB300",
+        "caption": "अपने शरीर का मांस!",
+        "prompt": "portrait of a noble young Indian king wearing a golden crown and jewels, calm compassionate face, royal palace"
+      }
+    },
+    {
+      "id": 12,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "तुरंत तराजू मँगवाया गया।"
+        },
+        {
+          "speaker": "narrator",
+          "text": "एक पलड़े में कबूतर रखा गया, और दूसरे पलड़े में राजा अपने शरीर का मांस रखने लगे।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.3
+        ],
+        "focus_to": [
+          0.5,
+          0.6
+        ],
+        "zoom": [
+          1.2,
+          1.2
+        ],
+        "caption": "तराजू",
+        "prompt": "large golden balance scale hanging in a royal palace hall, a grey pigeon sitting on one pan"
+      }
+    },
+    {
+      "id": 13,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "लेकिन आश्चर्य!"
+        },
+        {
+          "speaker": "narrator",
+          "text": "जितना मांस राजा रखते, कबूतर वाला पलड़ा उतना ही भारी रहता!"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.6
+        ],
+        "zoom": [
+          1.1,
+          1.35
+        ],
+        "fx": [
+          "pulse"
+        ],
+        "caption": "लेकिन आश्चर्य!",
+        "prompt": "large golden balance scale hanging in a royal palace hall, a grey pigeon sitting on one pan"
+      }
+    },
+    {
+      "id": 14,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "राजा ने हार नहीं मानी।"
+        },
+        {
+          "speaker": "narrator",
+          "text": "अंत में वे स्वयं तराजू पर बैठ गए।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "zoom": [
+          1.35,
+          1.0
+        ],
+        "fx": [
+          "rays"
+        ],
+        "caption": "स्वयं तराजू पर!",
+        "prompt": "Indian king sitting cross-legged on the pan of a giant golden balance scale, serene face, eyes closed, palace hall"
+      }
+    },
+    {
+      "id": 15,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "राजा मेघरथ की करुणा और त्याग देखकर, देवताओं ने उनकी महानता की प्रशंसा की।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.3
+        ],
+        "focus_to": [
+          0.5,
+          0.5
+        ],
+        "zoom": [
+          1.2,
+          1.0
+        ],
+        "tint": "#FFB300",
+        "fx": [
+          "rays",
+          "petals",
+          "sparkles"
+        ],
+        "prompt": "celestial devas in the sky showering flower petals, divine golden light rays, clouds, heavenly"
+      }
+    },
+    {
+      "id": 16,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "यह प्रसंग हमें बताता है, कि सच्चा धर्म केवल पूजा-पाठ नहीं, बल्कि हर जीव के प्रति दया और करुणा रखना है।"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "zoom": [
+          1.0,
+          1.15
+        ],
+        "fx": [
+          "sparkles"
+        ],
+        "caption": "सच्चा धर्म",
+        "prompt": "Indian king gently holding a small grey pigeon to his chest, protective, warm golden light, palace"
+      }
+    },
+    {
+      "id": 17,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "किसी की रक्षा के लिए अपने स्वार्थ का त्याग करना ही सच्ची महानता है।"
+        },
+        {
+          "speaker": "narrator",
+          "text": "जय जिनेंद्र!"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "zoom": [
+          1.15,
+          1.0
+        ],
+        "fx": [
+          "petals"
+        ],
+        "caption": "सच्ची महानता",
+        "prompt": "Indian king sitting cross-legged on the pan of a giant golden balance scale, serene face, eyes closed, palace hall"
+      }
+    },
+    {
+      "id": 18,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "कमेंट में लिखिए, अहिंसा परमो धर्मः!"
+        }
+      ],
+      "visual": {
+        "focus": [
+          0.5,
+          0.5
+        ],
+        "zoom": [
+          1.0,
+          1.12
+        ],
+        "fx": [
+          "rays"
+        ],
+        "caption": "अहिंसा परमो धर्मः",
+        "sprites": [
+          {
+            "emoji": "🕊️",
+            "path": [
+              [
+                0.42,
+                0.6
+              ],
+              [
+                0.75,
+                0.35
+              ],
+              [
+                1.3,
+                -0.05
+              ]
+            ],
+            "start": 0.15,
+            "end": 0.95,
+            "size": 260,
+            "flip": true,
+            "flap": true,
+            "hold": false
+          }
+        ],
+        "prompt": "a white dove flying free in a bright sunrise sky above an Indian palace, peaceful"
+      }
+    }
+  ],
+  "caption": "एक कबूतर के लिए अपना पूरा शरीर दाँव पर! 🕊️ राजा मेघरथ की अद्भुत कथा। कमेंट में लिखिए: अहिंसा परमो धर्मः",
+  "hashtags": [
+    "#jainism",
+    "#rajameghrath",
+    "#ahimsa",
+    "#jainstory",
+    "#jaijinendra",
+    "#hindikahani",
+    "#karuna",
+    "#shantinath"
+  ],
+  "music_mood": "dramatic",
+  "image_style": "traditional Indian miniature painting, Jain temple art, vibrant colors, intricate details, gold accents, soft lighting, masterpiece, high quality"
+}

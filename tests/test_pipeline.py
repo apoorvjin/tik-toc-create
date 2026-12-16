@@ -91,3 +91,33 @@ def test_sprite_path_and_effects_draw():
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     SceneEffects(emoji_library(), seed=1).draw(canvas, ["rays", "petals", "sparkles", "embers"], t=2.0, local=2.0)
     assert canvas.getbbox() is not None and canvas.convert("L").getextrema()[1] > 0
+
+
+def test_imagegen_calls_engine_once_per_prompt(tmp_path, monkeypatch):
+    import stat
+    import sys
+    from tiktok_gen import config
+    from tiktok_gen.stages import imagegen
+
+    calls = tmp_path / "calls.txt"
+    fake = tmp_path / "sd-cli"
+    fake.write_text(f"""#!{sys.executable}
+import sys
+from PIL import Image
+a = sys.argv
+open({str(calls)!r}, "a").write(" ".join(a[1:]) + "\\n")
+Image.new("RGB", (int(a[a.index("-W") + 1]), int(a[a.index("-H") + 1])), "red").save(a[a.index("-o") + 1])
+""")
+    fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+    model = tmp_path / "model.safetensors"
+    model.write_text("x")
+    monkeypatch.setattr(config, "SDCPP_BIN", str(fake))
+    monkeypatch.setattr(config, "IMAGE_CACHE", tmp_path / "cache")
+    monkeypatch.setitem(config.IMAGE_MODELS, "dreamshaper-8", {**config.IMAGE_MODELS["dreamshaper-8"], "file": model})
+
+    s = script_stage.load(EXAMPLE.parent / "meghrath_ai" / "script.json")
+    assert imagegen.run(s, tmp_path / "run") == 18
+    lines = calls.read_text().splitlines()
+    assert len(lines) == 12                          # shared prompts are generated once
+    assert "--steps 20" in lines[0] and "-W 512 -H 896" in lines[0] and "euler_a" in lines[0]
+    assert all(Path(sc.visual.image).exists() for sc in s.scenes)

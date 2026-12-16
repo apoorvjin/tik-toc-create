@@ -68,6 +68,7 @@ class Visual(BaseModel):
     props: list[str] = Field(default_factory=list, description="up to 4 emoji objects in the scene")
     caption: str = Field("", description="optional short headline shown at the top (max ~5 words)")
     image: str = Field("", description="optional path to a photo/painting for this scene")
+    prompt: str = Field("", description="describe a picture to generate for this scene (local AI image)")
     focus: list[float] = Field(default_factory=lambda: [0.5, 0.5],
                                description="where in the image the camera looks at the start: [x, y], 0-1")
     focus_to: list[float] = Field(default_factory=list, description="optional [x, y] the camera pans to")
@@ -133,6 +134,11 @@ class Script(BaseModel):
     slug: str = Field("", description="optional ASCII file name for the video")
     language: Literal["en", "hi"] = "en"
     speed: float = Field(1.0, ge=0.7, le=1.4, description="base speaking speed")
+    image_style: str = Field("", description="appended to every scene's image prompt for a consistent look")
+    negative_prompt: str = Field(
+        "blurry, lowres, deformed, disfigured, extra limbs, extra fingers, bad anatomy, text, watermark, "
+        "signature, nsfw, nudity, gore, blood", description="things generated images should avoid")
+    seed: int = Field(42, description="base seed for generated images")
     characters: list[Character] = Field(min_length=1)
     scenes: list[Scene] = Field(min_length=2, max_length=20)
     caption: str = Field("", description="TikTok post caption")

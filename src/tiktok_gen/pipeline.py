@@ -11,7 +11,7 @@ import soundfile as sf
 
 from .assets import missing_assets
 from .models import Script
-from .stages import music, qa, render, subtitles, visuals, voice
+from .stages import imagegen, music, qa, render, subtitles, visuals, voice
 from .stages import script as script_stage
 
 
@@ -50,6 +50,11 @@ def make(idea: str | None = None, script_path: Path | None = None, runs_dir: Pat
             print(f"  {e}; asking the LLM to adjust")
             script = script_stage.generate(idea, feedback=str(e))
     (run_dir / "script.json").write_text(script.model_dump_json(indent=2))
+
+    if any(s.visual.prompt and not s.visual.image for s in script.scenes):
+        print("[2b] generating scene images (stable-diffusion.cpp, local)")
+        imagegen.run(script, run_dir)
+        (run_dir / "script.json").write_text(script.model_dump_json(indent=2))
 
     print("[3/6] music")
     music_path = music.run(script.music_mood, timeline.duration, run_dir)

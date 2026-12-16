@@ -13,9 +13,14 @@ app = typer.Typer(add_completion=False, help="Zero-cost idea -> TikTok video pip
 
 
 @app.command()
-def setup(force: bool = typer.Option(False, help="Download again even if present.")) -> None:
+def setup(
+    force: bool = typer.Option(False, help="Download again even if present."),
+    images: bool = typer.Option(False, "--images", help="Also get the local AI image engine + model (~2.1 GB)."),
+) -> None:
     """Download the free voice model and emoji artwork (~380 MB, once)."""
     assets.ensure_assets(force=force)
+    if images:
+        assets.ensure_image_engine(force=force)
     typer.echo("Ready.")
 
 
