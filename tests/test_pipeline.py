@@ -118,6 +118,6 @@ Image.new("RGB", (int(a[a.index("-W") + 1]), int(a[a.index("-H") + 1])), "red").
     s = script_stage.load(EXAMPLE.parent / "meghrath_ai" / "script.json")
     assert imagegen.run(s, tmp_path / "run") == 18
     lines = calls.read_text().splitlines()
-    assert len(lines) == 12                          # shared prompts are generated once
+    assert len(lines) == 10                          # shared prompts are generated once
     assert "--steps 20" in lines[0] and "-W 512 -H 896" in lines[0] and "euler_a" in lines[0]
     assert all(Path(sc.visual.image).exists() for sc in s.scenes)

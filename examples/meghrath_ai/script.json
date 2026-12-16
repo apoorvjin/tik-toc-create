@@ -167,7 +167,7 @@
             "flap": true
           }
         ],
-        "prompt": "a grey pigeon flying towards a kind Indian king seated on a golden throne, royal court, motion"
+        "prompt": "portrait of a noble young Indian king wearing a golden crown and jewels, calm compassionate face, royal palace"
       }
     },
     {
@@ -237,15 +237,15 @@
           0.45
         ],
         "zoom": [
-          1.1,
-          1.3
+          1.3,
+          1.5
         ],
         "tint": "#7A0000",
         "fx": [
           "pulse"
         ],
         "caption": "यह मेरा शिकार है!",
-        "prompt": "close-up of a fierce hawk head with open beak, menacing eyes, dark palace interior, dramatic light"
+        "prompt": "a fierce large hawk with spread wings and sharp talons, dark stormy sky, intense glowing eyes, dramatic"
       }
     },
     {

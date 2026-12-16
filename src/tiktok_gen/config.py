@@ -48,6 +48,10 @@ IMAGE_MODELS = {
     },
 }
 IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "dreamshaper-8")
+# Optional speed overrides (e.g. on a CPU-only machine: IMAGE_STEPS=12 IMAGE_SAMPLER=dpm++2m)
+for _spec in IMAGE_MODELS.values():
+    _spec["steps"] = int(os.environ.get("IMAGE_STEPS", _spec["steps"]))
+    _spec["sampler"] = os.environ.get("IMAGE_SAMPLER", _spec["sampler"])
 SDCPP_MAC_ZIP = ("https://github.com/Anil-matcha/Open-Generative-AI/releases/download/"
                  "v1.0.3-binaries/sd-cli-metal-macos-arm64.zip")
 
