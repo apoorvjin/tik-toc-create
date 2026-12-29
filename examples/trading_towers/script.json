@@ -2,7 +2,7 @@
   "title": "The secret towers of high-speed trading",
   "slug": "trading-towers",
   "language": "en",
-  "speed": 0.95,
+  "speed": 1.0,
   "music_mood": "dramatic",
   "characters": [
     {
@@ -40,7 +40,50 @@
       }
     },
     {
-      "id": 2,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "The auction began at 10 a.m. in Bruges, on December 19, 2012. Bids rose in steps of 5,000 euros. Twenty minutes in, they hit 700,000.",
+          "say": "The auction began at ten a.m. in Bruges, on December nineteenth, twenty twelve. Bids rose in steps of five thousand euros. Twenty minutes in, they hit seven hundred thousand."
+        },
+        {
+          "speaker": "narrator",
+          "text": "By 2 million, the sweating auctioneer called a recess and hid in the restroom to compose himself.",
+          "say": "By two million, the sweating auctioneer called a recess and hid in the restroom to compose himself."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#14081F",
+          "#3D1A4A"
+        ],
+        "caption": "A bidding war",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "🕙",
+              "text": "10 a.m., Bruges: bids rise €5,000 at a time",
+              "at": 0.04
+            },
+            {
+              "emoji": "⏱️",
+              "text": "20 minutes in: €700,000",
+              "at": 0.4
+            },
+            {
+              "emoji": "🚻",
+              "text": "€2 million: the auctioneer hides in the restroom",
+              "at": 0.66,
+              "color": "gold"
+            }
+          ]
+        }
+      },
+      "id": 2
+    },
+    {
+      "id": 3,
       "lines": [
         {
           "speaker": "narrator",
@@ -69,7 +112,7 @@
       }
     },
     {
-      "id": 3,
+      "id": 4,
       "lines": [
         {
           "speaker": "narrator",
@@ -102,7 +145,36 @@
       }
     },
     {
-      "id": 4,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "What did that buy? A tower 243.5 metres tall, the fourth-highest structure in Belgium, nine kilometres from the North Sea.",
+          "say": "What did that buy? A tower two hundred and forty-three and a half metres tall, the fourth-highest structure in Belgium, nine kilometres from the North Sea."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Its base is just twenty centimetres wide. Forty-eight guy-wires hold it up."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A0F24",
+          "#2B3A55"
+        ],
+        "caption": "What €5 million bought",
+        "graphic": {
+          "type": "tower",
+          "ground": "swamp",
+          "rust": true,
+          "waves": false,
+          "tag": "243.5 M",
+          "tag_at": 0.15
+        }
+      },
+      "id": 5
+    },
+    {
+      "id": 6,
       "lines": [
         {
           "speaker": "narrator",
@@ -141,7 +213,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 7,
       "lines": [
         {
           "speaker": "narrator",
@@ -163,7 +235,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 8,
       "lines": [
         {
           "speaker": "narrator",
@@ -242,7 +314,7 @@
       }
     },
     {
-      "id": 7,
+      "id": 9,
       "lines": [
         {
           "speaker": "narrator",
@@ -288,7 +360,7 @@
       }
     },
     {
-      "id": 8,
+      "id": 10,
       "lines": [
         {
           "speaker": "narrator",
@@ -333,7 +405,7 @@
       }
     },
     {
-      "id": 9,
+      "id": 11,
       "lines": [
         {
           "speaker": "narrator",
@@ -369,7 +441,7 @@
       }
     },
     {
-      "id": 10,
+      "id": 12,
       "lines": [
         {
           "speaker": "narrator",
@@ -519,7 +591,7 @@
       }
     },
     {
-      "id": 11,
+      "id": 13,
       "lines": [
         {
           "speaker": "narrator",
@@ -570,7 +642,7 @@
       }
     },
     {
-      "id": 12,
+      "id": 14,
       "lines": [
         {
           "speaker": "narrator",
@@ -694,7 +766,7 @@
       }
     },
     {
-      "id": 13,
+      "id": 15,
       "lines": [
         {
           "speaker": "narrator",
@@ -717,7 +789,7 @@
       }
     },
     {
-      "id": 14,
+      "id": 16,
       "lines": [
         {
           "speaker": "narrator",
@@ -759,7 +831,7 @@
       }
     },
     {
-      "id": 15,
+      "id": 17,
       "lines": [
         {
           "speaker": "narrator",
@@ -848,7 +920,39 @@
       }
     },
     {
-      "id": 16,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Back at that first tower, a box in the garbage pile gave more away: software-defined radios from a research lab, a pair worth nearly $10,000.",
+          "say": "Back at that first tower, a box in the garbage pile gave more away: software-defined radios from a research lab, a pair worth nearly ten thousand dollars."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Not gear you need at a cell site."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#1A1406",
+          "#3A2A10"
+        ],
+        "caption": "The garbage pile clue",
+        "graphic": {
+          "type": "counter",
+          "from": 0,
+          "to": 10000,
+          "prefix": "$",
+          "until": 0.7,
+          "label": "RADIOS IN THE TRASH",
+          "sub": "NOT CELL-SITE GEAR",
+          "sub_at": 0.78,
+          "color": "gold"
+        }
+      },
+      "id": 18
+    },
+    {
+      "id": 19,
       "lines": [
         {
           "speaker": "narrator",
@@ -933,7 +1037,7 @@
       }
     },
     {
-      "id": 17,
+      "id": 20,
       "lines": [
         {
           "speaker": "narrator",
@@ -972,7 +1076,58 @@
       }
     },
     {
-      "id": 18,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "The hunt even reached England. In 2018, a sheep farmer near Bath found a camouflaged, solar-powered box chained to a tree in his field.",
+          "say": "The hunt even reached England. In twenty eighteen, a sheep farmer near Bath found a camouflaged, solar-powered box chained to a tree in his field."
+        },
+        {
+          "speaker": "narrator",
+          "text": "He went to fetch a hacksaw. When he got back, two men were taking it away."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Van Valzah's best guess: someone measuring radio noise for a receiving station."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0B1A10",
+          "#24482C"
+        ],
+        "caption": "Meanwhile, in England",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "🐑",
+              "text": "A sheep farm near Bath, England",
+              "at": 0.04
+            },
+            {
+              "emoji": "📦",
+              "text": "A solar box chained to a tree",
+              "at": 0.2
+            },
+            {
+              "emoji": "🪚",
+              "text": "Back with a hacksaw: two men take it away",
+              "at": 0.45
+            },
+            {
+              "emoji": "📻",
+              "text": "Best guess: measuring radio noise",
+              "at": 0.75,
+              "color": "gold"
+            }
+          ]
+        }
+      },
+      "id": 21
+    },
+    {
+      "id": 22,
       "lines": [
         {
           "speaker": "narrator",
@@ -1014,7 +1169,46 @@
       }
     },
     {
-      "id": 19,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Van Valzah compares it to two guns. Bullets from the radio gun fly one and a half times faster than the fibre gun's."
+        },
+        {
+          "speaker": "narrator",
+          "text": "But some explode in mid-air, and after every shot you have to wait to reload."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#1A0A0A",
+          "#3A1420"
+        ],
+        "caption": "Two guns",
+        "graphic": {
+          "type": "race",
+          "start": 0.08,
+          "until": 0.5,
+          "lanes": [
+            {
+              "label": "FIBRE GUN",
+              "value": 1.5,
+              "color": "orange",
+              "text": "EVERY BULLET ARRIVES"
+            },
+            {
+              "label": "RADIO GUN",
+              "value": 1.0,
+              "color": "cyan",
+              "text": "1.5X FASTER, SOME LOST"
+            }
+          ]
+        }
+      },
+      "id": 23
+    },
+    {
+      "id": 24,
       "lines": [
         {
           "speaker": "narrator",
@@ -1033,7 +1227,6 @@
       }
     },
     {
-      "id": 20,
       "lines": [
         {
           "speaker": "narrator",
@@ -1042,7 +1235,8 @@
         },
         {
           "speaker": "narrator",
-          "text": "It flooded in both World Wars, then carried NATO signals in the Cold War. Now it carries trades."
+          "text": "The engineer, Wenceslas Cobergher, fitted each one with an Archimedes screw to lift out the water. By 1626, the lake was dry.",
+          "say": "The engineer, Wenceslas Cobergher, fitted each one with an Archimedes screw to lift out the water. By sixteen twenty-six, the lake was dry."
         }
       ],
       "visual": {
@@ -1052,38 +1246,90 @@
         ],
         "caption": "The twist",
         "graphic": {
+          "type": "counter",
+          "from": 0,
+          "to": 23,
+          "suffix": " WINDMILLS",
+          "until": 0.35,
+          "label": "DRAINING THE SWAMP",
+          "sub": "DRY BY 1626",
+          "sub_at": 0.8,
+          "color": "gold"
+        }
+      },
+      "id": 25
+    },
+    {
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "It flooded in both World Wars."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Around 1973, the U.S. Army put up the tower, to beam microwaves 88 kilometres across the Channel to Dover.",
+          "say": "Around nineteen seventy-three, the U.S. Army put up the tower, to beam microwaves eighty-eight kilometres across the Channel to Dover."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Then it carried NATO signals in the Cold War."
+        },
+        {
+          "speaker": "narrator",
+          "text": "In 2006, the Americans handed it back. They had switched to fibre.",
+          "say": "In two thousand six, the Americans handed it back. They had switched to fibre."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Now it carries trades."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A0F24",
+          "#2B3A55"
+        ],
+        "caption": "Then and now",
+        "graphic": {
           "type": "timeline",
           "events": [
-            {
-              "year": "1600s",
-              "text": "Drained using 23 windmills",
-              "emoji": "🌾",
-              "at": 0.12
-            },
             {
               "year": "1914 & 1940s",
               "text": "Flooded in both World Wars",
               "emoji": "🌊",
-              "at": 0.5
+              "at": 0.02
+            },
+            {
+              "year": "c. 1973",
+              "text": "US Army tower: 88 km hop to Dover",
+              "emoji": "📡",
+              "at": 0.14
             },
             {
               "year": "COLD WAR",
-              "text": "Carried NATO signals",
-              "emoji": "📡",
+              "text": "Carries NATO signals",
+              "emoji": "🛰️",
+              "at": 0.48
+            },
+            {
+              "year": "2006",
+              "text": "Handed back: the Army switched to fibre",
+              "emoji": "🔌",
               "at": 0.66
             },
             {
               "year": "NOW",
               "text": "Carries trades",
               "emoji": "📈",
-              "at": 0.86
+              "at": 0.9
             }
           ]
         }
-      }
+      },
+      "id": 26
     },
     {
-      "id": 21,
+      "id": 27,
       "lines": [
         {
           "speaker": "narrator",
@@ -1115,7 +1361,7 @@
       }
     },
     {
-      "id": 22,
+      "id": 28,
       "lines": [
         {
           "speaker": "narrator",

@@ -107,7 +107,7 @@ animates in time with the voice. Set `visual.graphic` to one of these types:
 
 When a number is written in a way the voice reads badly (for example `€250,000`),
 add `"say"` to the line with the spoken form. The subtitles still show `text`.
-See `examples/trading_towers/script.json` (about 3.5 minutes long):
+See `examples/trading_towers/script.json` (about 5 minutes long):
 
     tiktok-gen make --script examples/trading_towers/script.json --max-seconds 330
 
