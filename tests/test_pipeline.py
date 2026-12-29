@@ -121,3 +121,36 @@ Image.new("RGB", (int(a[a.index("-W") + 1]), int(a[a.index("-H") + 1])), "red").
     assert len(lines) == 10                          # shared prompts are generated once
     assert "--steps 20" in lines[0] and "-W 512 -H 896" in lines[0] and "euler_a" in lines[0]
     assert all(Path(sc.visual.image).exists() for sc in s.scenes)
+
+
+def test_trading_towers_example_valid_and_say_used_for_voice():
+    s = script_stage.load(EXAMPLE.parent / "trading_towers" / "script.json")
+    first = s.scenes[0].lines[0]
+    assert "€250,000" in first.text and "two hundred and fifty thousand" in first.say
+    assert all(sc.visual.graphic for sc in s.scenes)
+
+
+def test_unknown_graphic_rejected():
+    from pydantic import ValidationError
+
+    from tiktok_gen.models import Visual
+
+    with pytest.raises(ValidationError):
+        Visual(graphic={"type": "hologram"})
+
+
+def test_every_graphic_template_draws():
+    from PIL import Image
+
+    from tiktok_gen.stages import graphics
+
+    s = script_stage.load(EXAMPLE.parent / "trading_towers" / "script.json")
+    seen = set()
+    for sc in s.scenes:
+        g = sc.visual.graphic
+        seen.add(g["type"])
+        for p in (0.0, 0.5, 1.0):
+            canvas = Image.new("RGBA", (1080, 1920), (0, 0, 0, 255))
+            graphics.draw(canvas, None, g, p, p * 8, p * 8)
+        assert canvas.getbbox() is not None
+    assert seen == set(graphics.TEMPLATES)

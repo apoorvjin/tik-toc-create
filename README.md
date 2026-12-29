@@ -87,6 +87,30 @@ tiktok-gen make --script examples/meghrath_ai/script.json --max-seconds 240
 prompt reuse one picture, and every picture is cached in `~/.tiktok-gen/cache/images`, so re-runs are fast.
 On an M1 expect very roughly 20-60 s per image; this was tested on a Linux CPU build, not yet on a Mac.
 
+## Explainer videos with animated graphics
+
+For fact-heavy topics, a scene can show an infographic drawn from code
+instead of emoji or pictures. It is free and fast, the numbers are exact, and it
+animates in time with the voice. Set `visual.graphic` to one of these types:
+
+| type | shows |
+|---|---|
+| `counter` | a number counting up (optionally with a rising price chart) |
+| `race` | signals racing along lanes; each lane finishes in proportion to its `value` |
+| `route` | a schematic map with places, links (`fibre`, `microwave`, `radio`, `detour`), seas and marks |
+| `heights` | towers or bars growing side by side (`mast`, `eiffel`, `clock`, `bar`) |
+| `bounce` | microwave blocked by Earth's curve vs shortwave bouncing off the sky |
+| `timeline` | dated events appearing one after another |
+| `list` | cards with an emoji and a line of text |
+| `tower` | a lattice radio mast with dishes, radio waves and an optional price tag |
+| `trigger` | orders sent ahead over fibre, then a tiny "FIRE" over radio |
+
+When a number is written in a way the voice reads badly (for example `€250,000`),
+add `"say"` to the line with the spoken form. The subtitles still show `text`.
+See `examples/trading_towers/script.json` (about 3.5 minutes long):
+
+    tiktok-gen make --script examples/trading_towers/script.json --max-seconds 330
+
 ## Writing your own script by hand
 
 Copy `examples/johnny_johnny.json` and edit it. Characters each have an emoji, a voice, a pitch, a subtitle colour and a size (`scale`). Each scene lists its spoken lines and what is on screen. Available voices include `af_heart`, `af_bella`, `af_sarah`, `af_sky`, `am_michael`, `am_adam`, `am_puck`, `bf_emma` and `bm_george`.

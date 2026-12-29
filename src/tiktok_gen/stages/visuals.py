@@ -25,6 +25,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .. import config
 from ..models import Script, Timeline
+from . import graphics
 from .effects import SceneEffects, draw_sprites, heartbeat
 
 W, H = config.WIDTH, config.HEIGHT
@@ -293,10 +294,13 @@ class StoryboardRenderer:
             canvas = photo.view(local / span, t, pulse)
         else:
             canvas = self.bg[sid].copy()
+        if scene.visual.graphic:
+            span = max(0.1, timing.end - timing.start)
+            graphics.draw(canvas, self.lib, scene.visual.graphic, local / span, local, t)
 
         props = list(scene.visual.props)
         has_chars = any(self.script.character(c).emoji for c in scene.visual.show)
-        if props and not has_chars and photo is None:
+        if props and not has_chars and photo is None and not scene.visual.graphic:
             # no characters on screen: the first prop is the hero of the scene
             hero = props.pop(0)
             pop = _ease_back((local - XFADE / 2) / POP)

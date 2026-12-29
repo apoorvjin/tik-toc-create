@@ -41,7 +41,9 @@ class Character(BaseModel):
 
 class Line(BaseModel):
     speaker: str = Field(description="id of the character speaking this line")
-    text: str = Field(min_length=1, description="exact words spoken")
+    text: str = Field(min_length=1, description="exact words spoken (also the subtitle text)")
+    say: str = Field("", description="optional spelled-out version for the voice, e.g. "
+                                     "'two hundred and fifty thousand euros' for '€250,000'")
 
 
 class Sprite(BaseModel):
@@ -80,6 +82,17 @@ class Visual(BaseModel):
                          description="animated layers: petals (flower shower), sparkles, rays (divine light), "
                                      "embers (tension), pulse (heartbeat zoom)")
     sprites: list[Sprite] = Field(default_factory=list)
+    graphic: dict = Field(default_factory=dict,
+                          description="optional animated infographic: {'type': counter|race|route|heights|"
+                                      "bounce|timeline|list|tower|trigger, ...settings}")
+
+    @field_validator("graphic")
+    @classmethod
+    def _graphic(cls, v: dict) -> dict:
+        types = {"counter", "race", "route", "heights", "bounce", "timeline", "list", "tower", "trigger"}
+        if v and v.get("type") not in types:
+            raise ValueError(f"graphic type must be one of {sorted(types)}")
+        return v
 
     @field_validator("focus", "focus_to")
     @classmethod
@@ -140,7 +153,7 @@ class Script(BaseModel):
         "signature, nsfw, nudity, gore, blood", description="things generated images should avoid")
     seed: int = Field(42, description="base seed for generated images")
     characters: list[Character] = Field(min_length=1)
-    scenes: list[Scene] = Field(min_length=2, max_length=20)
+    scenes: list[Scene] = Field(min_length=2, max_length=30)
     caption: str = Field("", description="TikTok post caption")
     hashtags: list[str] = Field(default_factory=list)
     music_mood: Literal["playful", "calm", "dramatic", "upbeat"] = "playful"

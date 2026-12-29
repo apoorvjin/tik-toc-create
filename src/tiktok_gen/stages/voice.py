@@ -94,7 +94,7 @@ def _voice_lines(script: Script, speed: float) -> list[VoicedLine]:
         for line in scene.lines:
             ch = script.character(line.speaker)
             out.append(VoicedLine(scene.id, line.speaker, line.text,
-                                  _synth_cached(line.text, ch.voice, round(speed, 3), ch.pitch, lang)))
+                                  _synth_cached(line.say or line.text, ch.voice, round(speed, 3), ch.pitch, lang)))
     return out
 
 
