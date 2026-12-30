@@ -41,6 +41,13 @@ def load(path: Path) -> Script:
     path = Path(path)
     script = Script.model_validate_json(path.read_text(encoding="utf-8"))
     for scene in script.scenes:  # photo paths are relative to the script file
+        if scene.visual.video:
+            vid = (path.parent / scene.visual.video).expanduser().resolve()
+            if vid.exists():
+                scene.visual.video = str(vid)
+            else:  # no clip yet: the scene keeps its drawn graphic
+                print(f"  note: scene {scene.id}: no clip at {vid}, using its graphic instead")
+                scene.visual.video = ""
         if scene.visual.image:
             img = (path.parent / scene.visual.image).expanduser().resolve()
             if not img.exists():

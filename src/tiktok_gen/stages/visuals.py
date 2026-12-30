@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from .. import config
 from ..models import Script, Timeline
 from . import graphics
+from .footage import VideoBackground
 from .effects import SceneEffects, draw_sprites, heartbeat
 
 W, H = config.WIDTH, config.HEIGHT
@@ -256,6 +257,10 @@ class StoryboardRenderer:
                               s.visual.zoom, s.visual.tint, s.visual.shake)
             for s in script.scenes if s.visual.image
         }
+        self.videos = {
+            s.id: VideoBackground(s.visual.video, s.visual.video_start, s.visual.dim)
+            for s in script.scenes if s.visual.video
+        }
         self.glows: dict[tuple[str, int], Image.Image] = {}
         self.effects: dict[int, SceneEffects] = {}
         self.env = self._envelope(voice, sample_rate)
@@ -288,7 +293,10 @@ class StoryboardRenderer:
         timing = next(s for s in self.timeline.scenes if s.id == sid)
         local = t - timing.start
         photo = self.photos.get(sid)
-        if photo is not None:
+        video = self.videos.get(sid)
+        if video is not None:
+            canvas = video.at(local)
+        elif photo is not None:
             span = max(0.1, timing.end - timing.start)
             pulse = heartbeat(t) if "pulse" in scene.visual.fx else 0.0
             canvas = photo.view(local / span, t, pulse)
@@ -300,7 +308,7 @@ class StoryboardRenderer:
 
         props = list(scene.visual.props)
         has_chars = any(self.script.character(c).emoji for c in scene.visual.show)
-        if props and not has_chars and photo is None and not scene.visual.graphic:
+        if props and not has_chars and photo is None and video is None and not scene.visual.graphic:
             # no characters on screen: the first prop is the hero of the scene
             hero = props.pop(0)
             pop = _ease_back((local - XFADE / 2) / POP)

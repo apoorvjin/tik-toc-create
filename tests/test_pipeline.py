@@ -154,3 +154,21 @@ def test_every_graphic_template_draws():
             graphics.draw(canvas, None, g, p, p * 8, p * 8)
         assert canvas.getbbox() is not None
     assert seen == set(graphics.TEMPLATES)
+
+
+def test_video_background_fills_vertical_frame_and_loops(tmp_path):
+    import subprocess
+
+    from tiktok_gen.stages.footage import VideoBackground
+
+    clip = tmp_path / "wide.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=30:duration=1",
+                    "-pix_fmt", "yuv420p", str(clip)], check=True)
+    bg = VideoBackground(str(clip), dim=0.3)
+    first = bg.at(0.0)
+    assert first.size == (1080, 1920)
+    looped = bg.at(1.5)  # past the 1 s clip: it loops instead of failing
+    assert looped.size == (1080, 1920)
+    again = bg.at(0.1)  # going back restarts the reader
+    assert again.size == (1080, 1920)
+    bg.close()

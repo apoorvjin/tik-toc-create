@@ -71,6 +71,9 @@ class Visual(BaseModel):
     caption: str = Field("", description="optional short headline shown at the top (max ~5 words)")
     image: str = Field("", description="optional path to a photo/painting for this scene")
     prompt: str = Field("", description="describe a picture to generate for this scene (local AI image)")
+    video: str = Field("", description="optional path to a real video clip used as this scene's background")
+    video_start: float = Field(0.0, ge=0, description="seconds into the clip where this scene starts")
+    dim: float = Field(0.25, ge=0, le=0.8, description="darkening over a video so text stays readable")
     focus: list[float] = Field(default_factory=lambda: [0.5, 0.5],
                                description="where in the image the camera looks at the start: [x, y], 0-1")
     focus_to: list[float] = Field(default_factory=list, description="optional [x, y] the camera pans to")

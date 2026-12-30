@@ -1,0 +1,1463 @@
+{
+  "title": "The secret towers of high-speed trading",
+  "slug": "trading-towers-footage",
+  "language": "en",
+  "speed": 1.0,
+  "music_mood": "dramatic",
+  "characters": [
+    {
+      "id": "narrator",
+      "emoji": "",
+      "voice": "am_michael",
+      "pitch": 1.0,
+      "color": "#3BE8FF"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "A rusting army radio mast in a Belgian swamp hits the auction block at about €250,000.",
+          "say": "A rusting army radio mast in a Belgian swamp hits the auction block at about two hundred and fifty thousand euros."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A0F24",
+          "#2B3A55"
+        ],
+        "caption": "A Belgian swamp",
+        "graphic": {
+          "type": "tower",
+          "ground": "swamp",
+          "rust": true,
+          "waves": false,
+          "tag": "€250,000",
+          "tag_at": 0.55
+        },
+        "video": "clips/01.mp4",
+        "dim": 0.2
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "The auction began at 10 a.m. in Bruges, on December 19, 2012. Bids rose in steps of 5,000 euros. Twenty minutes in, they hit 700,000.",
+          "say": "The auction began at ten a.m. in Bruges, on December nineteenth, twenty twelve. Bids rose in steps of five thousand euros. Twenty minutes in, they hit seven hundred thousand."
+        },
+        {
+          "speaker": "narrator",
+          "text": "By 2 million, the sweating auctioneer called a recess and hid in the restroom to compose himself.",
+          "say": "By two million, the sweating auctioneer called a recess and hid in the restroom to compose himself."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#14081F",
+          "#3D1A4A"
+        ],
+        "caption": "A bidding war",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "🕙",
+              "text": "10 a.m., Bruges: bids rise €5,000 at a time",
+              "at": 0.04
+            },
+            {
+              "emoji": "⏱️",
+              "text": "20 minutes in: €700,000",
+              "at": 0.4
+            },
+            {
+              "emoji": "🚻",
+              "text": "€2 million: the auctioneer hides in the restroom",
+              "at": 0.66,
+              "color": "gold"
+            }
+          ]
+        },
+        "video": "clips/02.mp4",
+        "dim": 0.55
+      },
+      "id": 2
+    },
+    {
+      "id": 3,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Three and a half hours later, the price is €5 million.",
+          "say": "Three and a half hours later, the price is five million euros."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#14081F",
+          "#3D1A4A"
+        ],
+        "caption": "Auction price",
+        "graphic": {
+          "type": "counter",
+          "from": 250000,
+          "to": 5000000,
+          "log": true,
+          "prefix": "€",
+          "until": 0.8,
+          "chart": true,
+          "start_label": "START",
+          "end_label": "3.5 HOURS LATER",
+          "color": "gold"
+        },
+        "video": "clips/03.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 4,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "The buyer wasn't a telecom company. It was Jump Trading, a Chicago trading firm."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0B1026",
+          "#1B2A5A"
+        ],
+        "caption": "Who bought it?",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "📞",
+              "text": "A telecom company",
+              "style": "no",
+              "at": 0.05
+            },
+            {
+              "emoji": "📈",
+              "text": "Jump Trading, a Chicago trading firm",
+              "style": "yes",
+              "at": 0.45
+            }
+          ]
+        },
+        "video": "clips/04.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "What did that buy? A tower 243.5 metres tall, the fourth-highest structure in Belgium, nine kilometres from the North Sea.",
+          "say": "What did that buy? A tower two hundred and forty-three and a half metres tall, the fourth-highest structure in Belgium, nine kilometres from the North Sea."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Its base is just twenty centimetres wide. Forty-eight guy-wires hold it up."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A0F24",
+          "#2B3A55"
+        ],
+        "caption": "What €5 million bought",
+        "graphic": {
+          "type": "tower",
+          "ground": "swamp",
+          "rust": true,
+          "waves": false,
+          "tag": "243.5 M",
+          "tag_at": 0.15
+        },
+        "video": "clips/05.mp4",
+        "dim": 0.2
+      },
+      "id": 5
+    },
+    {
+      "id": 6,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Why a tower? Speed."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Light inside fibre-optic glass crawls along at about two-thirds of its top speed. Through air, it runs almost flat out."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#06132B",
+          "#12355E"
+        ],
+        "caption": "Light: glass vs air",
+        "graphic": {
+          "type": "race",
+          "start": 0.3,
+          "until": 0.9,
+          "lanes": [
+            {
+              "label": "INSIDE GLASS FIBRE",
+              "value": 1.5,
+              "color": "orange",
+              "text": "~2/3 SPEED"
+            },
+            {
+              "label": "THROUGH AIR",
+              "value": 1.0,
+              "color": "cyan",
+              "text": "ALMOST FULL SPEED"
+            }
+          ]
+        },
+        "video": "clips/06.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 7,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "So traders went back to an old technology: microwave dishes on towers."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A1530",
+          "#25406B"
+        ],
+        "caption": "Microwave towers",
+        "graphic": {
+          "type": "tower",
+          "ground": "field",
+          "dir": 0,
+          "waves": true
+        },
+        "video": "clips/07.mp4",
+        "dim": 0.2
+      }
+    },
+    {
+      "id": 8,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Chicago to New Jersey takes 6.75 milliseconds on the best fibre, and about 4 by microwave.",
+          "say": "Chicago to New Jersey takes six point seven five milliseconds on the best fibre, and about four by microwave."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#060B1E",
+          "#141F45"
+        ],
+        "caption": "Chicago to New Jersey",
+        "graphic": {
+          "type": "route",
+          "marks": [
+            {
+              "x": 0.12,
+              "y": 0.45,
+              "label": "CHICAGO",
+              "label_dy": 60
+            },
+            {
+              "x": 0.88,
+              "y": 0.45,
+              "label": "NEW JERSEY",
+              "label_dy": 60
+            }
+          ],
+          "paths": [
+            {
+              "via": [
+                [
+                  0.12,
+                  0.45
+                ],
+                [
+                  0.3,
+                  0.72
+                ],
+                [
+                  0.66,
+                  0.74
+                ],
+                [
+                  0.88,
+                  0.45
+                ]
+              ],
+              "style": "fibre",
+              "start": 0.1,
+              "end": 0.5,
+              "label": "FIBRE: 6.75 MS",
+              "label_dy": 75
+            },
+            {
+              "via": [
+                [
+                  0.12,
+                  0.45
+                ],
+                [
+                  0.88,
+                  0.45
+                ]
+              ],
+              "style": "microwave",
+              "towers": 5,
+              "start": 0.55,
+              "end": 0.8,
+              "label": "MICROWAVE: ~4 MS",
+              "label_dy": -110
+            }
+          ]
+        },
+        "video": "clips/08.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 9,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "A blink takes over 100."
+        },
+        {
+          "speaker": "narrator",
+          "text": "But if prices move in Chicago first, whoever hears it first trades first."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#100A24",
+          "#2E1E5C"
+        ],
+        "caption": "Hear it first, trade first",
+        "graphic": {
+          "type": "race",
+          "start": 0.05,
+          "until": 0.6,
+          "unit": "MS",
+          "lanes": [
+            {
+              "label": "MICROWAVE",
+              "value": 4,
+              "color": "cyan",
+              "text": "4 MS"
+            },
+            {
+              "label": "FIBRE",
+              "value": 6.75,
+              "color": "orange",
+              "text": "6.75 MS"
+            },
+            {
+              "label": "ONE BLINK",
+              "value": 100,
+              "color": "purple",
+              "text": "100+ MS"
+            }
+          ]
+        },
+        "video": "clips/09.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 10,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "A Belgium-focused blogger, Alexandre Laumonier, mapped these secret networks."
+        },
+        {
+          "speaker": "narrator",
+          "text": "The blog is Sniper In Mahwah, named after the New Jersey town with the NYSE's data centre."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0D0D1A",
+          "#2A2340"
+        ],
+        "caption": "The detective",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "🕵️",
+              "text": "Alexandre Laumonier",
+              "at": 0.03
+            },
+            {
+              "emoji": "🗺️",
+              "text": "Mapped the secret networks",
+              "at": 0.22
+            },
+            {
+              "emoji": "📝",
+              "text": "Blog: Sniper In Mahwah",
+              "at": 0.5
+            },
+            {
+              "emoji": "🏢",
+              "text": "Mahwah, NJ: the NYSE's data centre",
+              "at": 0.72
+            }
+          ]
+        },
+        "video": "clips/10.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 11,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "His tools were public records, field trips and conversations with insiders."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0D0D1A",
+          "#30284A"
+        ],
+        "caption": "His tools",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "📄",
+              "text": "Public records",
+              "at": 0.12
+            },
+            {
+              "emoji": "🚗",
+              "text": "Field trips",
+              "at": 0.38
+            },
+            {
+              "emoji": "🗣️",
+              "text": "Conversations with insiders",
+              "at": 0.58
+            }
+          ]
+        },
+        "video": "clips/11.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 12,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "He found Jump, Optiver, Flow Traders and DRW all racing between London and Frankfurt."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#060B1E",
+          "#141F45"
+        ],
+        "caption": "London to Frankfurt",
+        "graphic": {
+          "type": "route",
+          "seas": [
+            {
+              "points": [
+                [
+                  0.28,
+                  0.0
+                ],
+                [
+                  0.42,
+                  0.0
+                ],
+                [
+                  0.45,
+                  0.45
+                ],
+                [
+                  0.4,
+                  1.0
+                ],
+                [
+                  0.24,
+                  1.0
+                ],
+                [
+                  0.3,
+                  0.5
+                ]
+              ],
+              "label": "SEA",
+              "label_at": [
+                0.35,
+                0.85
+              ]
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.12,
+              "y": 0.42,
+              "label": "LONDON",
+              "label_dy": 60
+            },
+            {
+              "x": 0.88,
+              "y": 0.6,
+              "label": "FRANKFURT",
+              "label_dy": 60
+            }
+          ],
+          "paths": [
+            {
+              "via": [
+                [
+                  0.12,
+                  0.3
+                ],
+                [
+                  0.88,
+                  0.48
+                ]
+              ],
+              "style": "microwave",
+              "color": "cyan",
+              "start": 0.08,
+              "end": 0.3,
+              "label": "JUMP",
+              "label_pos": 0.32,
+              "label_dy": -40,
+              "label_size": 40
+            },
+            {
+              "via": [
+                [
+                  0.12,
+                  0.38
+                ],
+                [
+                  0.88,
+                  0.56
+                ]
+              ],
+              "style": "microwave",
+              "color": "gold",
+              "start": 0.2,
+              "end": 0.42,
+              "label": "OPTIVER",
+              "label_pos": 0.7,
+              "label_dy": -40,
+              "label_size": 40
+            },
+            {
+              "via": [
+                [
+                  0.12,
+                  0.46
+                ],
+                [
+                  0.88,
+                  0.64
+                ]
+              ],
+              "style": "microwave",
+              "color": "green",
+              "start": 0.32,
+              "end": 0.55,
+              "label": "FLOW TRADERS",
+              "label_pos": 0.5,
+              "label_dy": 45,
+              "label_size": 40
+            },
+            {
+              "via": [
+                [
+                  0.12,
+                  0.54
+                ],
+                [
+                  0.88,
+                  0.72
+                ]
+              ],
+              "style": "microwave",
+              "color": "red",
+              "start": 0.45,
+              "end": 0.68,
+              "label": "DRW",
+              "label_pos": 0.78,
+              "label_dy": 45,
+              "label_size": 40
+            }
+          ]
+        },
+        "video": "clips/12.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 13,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Then it got absurd."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Two trader-owned companies wanted 300-metre masts on the Kent coast. That's Eiffel Tower height.",
+          "say": "Two trader-owned companies wanted three hundred metre masts on the Kent coast. That's Eiffel Tower height."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A1022",
+          "#2A3A66"
+        ],
+        "caption": "The land war",
+        "graphic": {
+          "type": "heights",
+          "unit": "M",
+          "bars": [
+            {
+              "label": "BIG BEN",
+              "value": 96,
+              "shape": "clock",
+              "color": "#C9A86A",
+              "at": 0.15,
+              "text": "96 M"
+            },
+            {
+              "label": "KENT MASTS",
+              "value": 300,
+              "shape": "mast",
+              "color": "steel",
+              "at": 0.3,
+              "text": "300 M"
+            },
+            {
+              "label": "EIFFEL TOWER",
+              "value": 300,
+              "shape": "eiffel",
+              "color": "#B08D57",
+              "at": 0.68,
+              "text": "300 M"
+            }
+          ]
+        },
+        "video": "clips/13.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 14,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "The council said no in 2017.",
+          "say": "The council said no in twenty seventeen."
+        },
+        {
+          "speaker": "narrator",
+          "text": "The price of that refusal: a detour of roughly ten microseconds. Ten millionths of a second."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#1A0A12",
+          "#4A1A2A"
+        ],
+        "caption": "Council: no (2017)",
+        "graphic": {
+          "type": "route",
+          "seas": [
+            {
+              "points": [
+                [
+                  0.55,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ],
+                [
+                  0.62,
+                  1.0
+                ],
+                [
+                  0.58,
+                  0.55
+                ]
+              ],
+              "label": "TO EUROPE",
+              "label_at": [
+                0.82,
+                0.12
+              ]
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.15,
+              "y": 0.5,
+              "label": "LONDON",
+              "label_dy": 60
+            },
+            {
+              "x": 0.55,
+              "y": 0.42,
+              "kind": "tower",
+              "label": "KENT COAST",
+              "label_dy": 50
+            },
+            {
+              "x": 0.55,
+              "y": 0.3,
+              "kind": "x",
+              "at": 0.12
+            }
+          ],
+          "paths": [
+            {
+              "via": [
+                [
+                  0.15,
+                  0.5
+                ],
+                [
+                  0.55,
+                  0.42
+                ],
+                [
+                  0.95,
+                  0.4
+                ]
+              ],
+              "style": "microwave",
+              "start": 0.02,
+              "end": 0.12
+            },
+            {
+              "via": [
+                [
+                  0.15,
+                  0.5
+                ],
+                [
+                  0.4,
+                  0.75
+                ],
+                [
+                  0.62,
+                  0.72
+                ],
+                [
+                  0.95,
+                  0.4
+                ]
+              ],
+              "style": "detour",
+              "start": 0.35,
+              "end": 0.6,
+              "label": "DETOUR: +10 MICROSECONDS",
+              "label_pos": 0.45,
+              "label_dy": 80,
+              "label_size": 50
+            }
+          ]
+        },
+        "video": "clips/14.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 15,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Microwaves need line of sight, so they can't cross the Atlantic."
+        },
+        {
+          "speaker": "narrator",
+          "text": "What can? Shortwave radio, which bounces off the upper atmosphere."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#050818",
+          "#1A1440"
+        ],
+        "caption": "The ocean problem",
+        "graphic": {
+          "type": "bounce"
+        },
+        "video": "clips/15.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 16,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "In 2018, trading engineer Bob Van Valzah was between jobs when a muddy bike path forced him to detour past a strange tower near Chicago.",
+          "say": "In twenty eighteen, trading engineer Bob Van Valzah was between jobs when a muddy bike path forced him to detour past a strange tower near Chicago."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0E1A33",
+          "#3A5578"
+        ],
+        "caption": "A muddy detour",
+        "graphic": {
+          "type": "tower",
+          "ground": "field",
+          "waves": false,
+          "dir": 0
+        },
+        "sprites": [
+          {
+            "emoji": "🚴",
+            "path": [
+              [
+                -0.15,
+                0.68
+              ],
+              [
+                0.3,
+                0.68
+              ]
+            ],
+            "start": 0.25,
+            "end": 0.75,
+            "size": 220,
+            "flip": true
+          }
+        ],
+        "video": "clips/16.mp4",
+        "dim": 0.2
+      }
+    },
+    {
+      "id": 17,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "He's a ham radio operator, so he recognised the giant antennas."
+        },
+        {
+          "speaker": "narrator",
+          "text": "They pointed at Europe, and a microwave link ran back to a tower beside the CME exchange."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#060B1E",
+          "#141F45"
+        ],
+        "caption": "Pointed at Europe",
+        "graphic": {
+          "type": "route",
+          "marks": [
+            {
+              "x": 0.45,
+              "y": 0.6,
+              "kind": "tower",
+              "label": "STRANGE TOWER",
+              "label_dy": 50
+            },
+            {
+              "x": 0.12,
+              "y": 0.88,
+              "kind": "city",
+              "label": "CME EXCHANGE",
+              "label_dy": 55,
+              "label_dx": 0,
+              "at": 0.62
+            },
+            {
+              "x": 0.86,
+              "y": 0.2,
+              "kind": "emoji",
+              "emoji": "🌍",
+              "label": "EUROPE",
+              "label_dy": 75,
+              "at": 0.4
+            }
+          ],
+          "paths": [
+            {
+              "via": [
+                [
+                  0.45,
+                  0.53
+                ],
+                [
+                  0.86,
+                  0.2
+                ]
+              ],
+              "style": "radio",
+              "arc": 200,
+              "start": 0.4,
+              "end": 0.6,
+              "label": "SHORTWAVE",
+              "label_dy": -40
+            },
+            {
+              "via": [
+                [
+                  0.45,
+                  0.6
+                ],
+                [
+                  0.12,
+                  0.88
+                ]
+              ],
+              "style": "microwave",
+              "start": 0.64,
+              "end": 0.8,
+              "label": "MICROWAVE",
+              "label_pos": 0.5,
+              "label_dy": 50,
+              "label_size": 40
+            }
+          ]
+        },
+        "video": "clips/17.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Back at that first tower, a box in the garbage pile gave more away: software-defined radios from a research lab, a pair worth nearly $10,000.",
+          "say": "Back at that first tower, a box in the garbage pile gave more away: software-defined radios from a research lab, a pair worth nearly ten thousand dollars."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Not gear you need at a cell site."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#1A1406",
+          "#3A2A10"
+        ],
+        "caption": "The garbage pile clue",
+        "graphic": {
+          "type": "counter",
+          "from": 0,
+          "to": 10000,
+          "prefix": "$",
+          "until": 0.7,
+          "label": "RADIOS IN THE TRASH",
+          "sub": "NOT CELL-SITE GEAR",
+          "sub_at": 0.78,
+          "color": "gold"
+        },
+        "video": "clips/18.mp4",
+        "dim": 0.55
+      },
+      "id": 18
+    },
+    {
+      "id": 19,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "He kept digging and found more: Wanatah, Indiana. Then Elburn and Maple Park in Illinois."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#060B1E",
+          "#141F45"
+        ],
+        "caption": "More towers",
+        "graphic": {
+          "type": "route",
+          "seas": [
+            {
+              "points": [
+                [
+                  0.52,
+                  0.0
+                ],
+                [
+                  0.8,
+                  0.0
+                ],
+                [
+                  0.78,
+                  0.25
+                ],
+                [
+                  0.66,
+                  0.38
+                ],
+                [
+                  0.55,
+                  0.36
+                ],
+                [
+                  0.5,
+                  0.2
+                ]
+              ],
+              "label": "LAKE MICHIGAN",
+              "label_at": [
+                0.66,
+                0.15
+              ]
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.5,
+              "y": 0.5,
+              "kind": "city",
+              "label": "CHICAGO",
+              "label_dy": 55
+            },
+            {
+              "x": 0.84,
+              "y": 0.68,
+              "kind": "tower",
+              "label": "WANATAH, IN",
+              "at": 0.3
+            },
+            {
+              "x": 0.24,
+              "y": 0.44,
+              "kind": "tower",
+              "label": "ELBURN, IL",
+              "at": 0.62
+            },
+            {
+              "x": 0.1,
+              "y": 0.6,
+              "kind": "tower",
+              "label": "MAPLE PARK, IL",
+              "label_dx": 40,
+              "at": 0.78
+            }
+          ]
+        },
+        "video": "clips/19.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 20,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "One company had paid around $1.34 million for its field.",
+          "say": "One company had paid around one point three four million dollars for its field."
+        },
+        {
+          "speaker": "narrator",
+          "text": "The prize: Europe about 10 milliseconds sooner than fibre.",
+          "say": "The prize: Europe about ten milliseconds sooner than fibre."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#1A1406",
+          "#4A3A12"
+        ],
+        "caption": "The million-dollar cornfield",
+        "graphic": {
+          "type": "counter",
+          "from": 0,
+          "to": 1.34,
+          "decimals": 2,
+          "prefix": "$",
+          "suffix": "M",
+          "until": 0.4,
+          "label": "PAID FOR ONE FIELD",
+          "sub": "PRIZE: EUROPE ~10 MS SOONER",
+          "sub_at": 0.55,
+          "color": "gold"
+        },
+        "props": [
+          "🌽",
+          "🌽"
+        ],
+        "video": "clips/20.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "The hunt even reached England. In 2018, a sheep farmer near Bath found a camouflaged, solar-powered box chained to a tree in his field.",
+          "say": "The hunt even reached England. In twenty eighteen, a sheep farmer near Bath found a camouflaged, solar-powered box chained to a tree in his field."
+        },
+        {
+          "speaker": "narrator",
+          "text": "He went to fetch a hacksaw. When he got back, two men were taking it away."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Van Valzah's best guess: someone measuring radio noise for a receiving station."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0B1A10",
+          "#24482C"
+        ],
+        "caption": "Over in England",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "🐑",
+              "text": "A sheep farm near Bath, England",
+              "at": 0.04
+            },
+            {
+              "emoji": "📦",
+              "text": "A solar box chained to a tree",
+              "at": 0.2
+            },
+            {
+              "emoji": "🪚",
+              "text": "Back with a hacksaw: two men take it away",
+              "at": 0.45
+            },
+            {
+              "emoji": "📻",
+              "text": "Best guess: measuring radio noise",
+              "at": 0.75,
+              "color": "gold"
+            }
+          ]
+        },
+        "video": "clips/21.mp4",
+        "dim": 0.55
+      },
+      "id": 21
+    },
+    {
+      "id": 22,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "The catch. Shortwave drops out about a hundred times more than microwave, and it's as slow as dial-up."
+        },
+        {
+          "speaker": "narrator",
+          "text": "One 64-byte packet can eat the entire advantage.",
+          "say": "One sixty-four byte packet can eat the entire advantage."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#1A0A0A",
+          "#4A1A1A"
+        ],
+        "caption": "The catch",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "📉",
+              "text": "~100x more dropouts than microwave",
+              "at": 0.08
+            },
+            {
+              "emoji": "🐌",
+              "text": "As slow as dial-up",
+              "at": 0.4
+            },
+            {
+              "emoji": "📦",
+              "text": "One 64-byte packet = advantage gone",
+              "at": 0.66,
+              "color": "red"
+            }
+          ]
+        },
+        "video": "clips/22.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Van Valzah compares it to two guns. Bullets from the radio gun fly one and a half times faster than the fibre gun's."
+        },
+        {
+          "speaker": "narrator",
+          "text": "But some explode in mid-air, and after every shot you have to wait to reload."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#1A0A0A",
+          "#3A1420"
+        ],
+        "caption": "Two guns",
+        "graphic": {
+          "type": "race",
+          "start": 0.08,
+          "until": 0.5,
+          "lanes": [
+            {
+              "label": "FIBRE GUN",
+              "value": 1.5,
+              "color": "orange",
+              "text": "EVERY BULLET ARRIVES"
+            },
+            {
+              "label": "RADIO GUN",
+              "value": 1.0,
+              "color": "cyan",
+              "text": "1.5X FASTER, SOME LOST"
+            }
+          ]
+        },
+        "video": "clips/23.mp4",
+        "dim": 0.55
+      },
+      "id": 23
+    },
+    {
+      "id": 24,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "The workaround is in a patent: load the orders over fibre in advance, then radio only the trigger. Basically: 'Fire.'"
+        }
+      ],
+      "visual": {
+        "background": [
+          "#06132B",
+          "#12355E"
+        ],
+        "caption": "The workaround",
+        "graphic": {
+          "type": "trigger"
+        },
+        "video": "clips/24.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Remember the Belgian tower? That land was drained in the 1600s using 23 windmills.",
+          "say": "Remember the Belgian tower? That land was drained in the sixteen hundreds using twenty-three windmills."
+        },
+        {
+          "speaker": "narrator",
+          "text": "The engineer, Wenceslas Cobergher, fitted each one with an Archimedes screw to lift out the water. By 1626, the lake was dry.",
+          "say": "The engineer, Wenceslas Cobergher, fitted each one with an Archimedes screw to lift out the water. By sixteen twenty-six, the lake was dry."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A0F24",
+          "#2B3A55"
+        ],
+        "caption": "The twist",
+        "graphic": {
+          "type": "counter",
+          "from": 0,
+          "to": 23,
+          "suffix": " WINDMILLS",
+          "until": 0.35,
+          "label": "DRAINING THE SWAMP",
+          "sub": "DRY BY 1626",
+          "sub_at": 0.8,
+          "color": "gold"
+        },
+        "video": "clips/25.mp4",
+        "dim": 0.55
+      },
+      "id": 25
+    },
+    {
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "It flooded in both World Wars."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Around 1973, the U.S. Army put up the tower, to beam microwaves 88 kilometres across the Channel to Dover.",
+          "say": "Around nineteen seventy-three, the U.S. Army put up the tower, to beam microwaves eighty-eight kilometres across the Channel to Dover."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Then it carried NATO signals in the Cold War."
+        },
+        {
+          "speaker": "narrator",
+          "text": "In 2006, the Americans handed it back. They had switched to fibre.",
+          "say": "In two thousand six, the Americans handed it back. They had switched to fibre."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Now it carries trades."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A0F24",
+          "#2B3A55"
+        ],
+        "caption": "Then and now",
+        "graphic": {
+          "type": "timeline",
+          "events": [
+            {
+              "year": "1914 & 1940s",
+              "text": "Flooded in both World Wars",
+              "emoji": "🌊",
+              "at": 0.02
+            },
+            {
+              "year": "c. 1973",
+              "text": "US Army tower: 88 km hop to Dover",
+              "emoji": "📡",
+              "at": 0.14
+            },
+            {
+              "year": "COLD WAR",
+              "text": "Carries NATO signals",
+              "emoji": "🛰️",
+              "at": 0.48
+            },
+            {
+              "year": "2006",
+              "text": "Handed back: the Army switched to fibre",
+              "emoji": "🔌",
+              "at": 0.66
+            },
+            {
+              "year": "NOW",
+              "text": "Carries trades",
+              "emoji": "📈",
+              "at": 0.9
+            }
+          ]
+        },
+        "video": "clips/26.mp4",
+        "dim": 0.55
+      },
+      "id": 26
+    },
+    {
+      "id": 27,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Laumonier's point: something once shared by the public now serves private speed."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0D0D1A",
+          "#2A2340"
+        ],
+        "caption": "Laumonier's point",
+        "graphic": {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "👥",
+              "text": "Once shared by the public",
+              "at": 0.2
+            },
+            {
+              "emoji": "⚡",
+              "text": "Now serves private speed",
+              "at": 0.55,
+              "color": "gold"
+            }
+          ]
+        },
+        "video": "clips/27.mp4",
+        "dim": 0.55
+      }
+    },
+    {
+      "id": 28,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "You're not going to beat these firms on speed, and you don't need to."
+        },
+        {
+          "speaker": "narrator",
+          "text": "But next time you pass a weird tower in an empty field, look at where it's pointing."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Follow for more on how markets really work."
+        }
+      ],
+      "visual": {
+        "background": [
+          "#0A1530",
+          "#25406B"
+        ],
+        "caption": "Look where it points",
+        "graphic": {
+          "type": "tower",
+          "ground": "field",
+          "scan": true,
+          "dir": 10,
+          "arrow": true,
+          "arrow_at": 0.45
+        },
+        "video": "clips/28.mp4",
+        "dim": 0.2
+      }
+    }
+  ],
+  "caption": "A rusty radio mast in a Belgian swamp sold for €5 million. The buyer? A trading firm chasing milliseconds. 📡⚡",
+  "hashtags": [
+    "#trading",
+    "#finance",
+    "#markets",
+    "#HFT",
+    "#microwave",
+    "#stockmarket",
+    "#explained",
+    "#history"
+  ]
+}
